@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  lint-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: python -m compileall -q algoritmo_de_ordenacao arvores_binarias estruturas_de_dados grafos listas pesquisa
+
+      - name: Install Ruff
+        run: pip install ruff
+
+      - name: Run Ruff checks
+        run: ruff check .
