@@ -1,0 +1,32 @@
+[project]
+name = "algoritmos-animados-manim"
+version = "0.1.0"
+description = "Programmatic Manim animations for 32 classic Data Structures & Algorithms scenes in Python"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Vinicius Rodrigues Zerbini" },
+    { name = "Arthur Maciel de Oliveira" },
+]
+dependencies = [
+    "manim>=0.18.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Habini86/algoritmos-animados-manim"
+Issues = "https://github.com/Habini86/algoritmos-animados-manim/issues"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
