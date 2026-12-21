@@ -39,7 +39,7 @@ jobs:
           cache: "pip"
           cache-dependency-path: requirements.txt
 
-      - name: Install system dependencies for Manim (Cairo/Pango/FFmpeg)
+      - name: Install system dependencies for Manim using Cairo, Pango, and FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -52,5 +52,5 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt pytest
 
-      - name: Run pytest suite (inventory, algorithms, 32 dry-run oracle tests, 6 PNG smoke renders)
+      - name: Run pytest suite covering inventory, algorithms, 32 dry-run oracle tests, and 6 PNG smoke renders
         run: pytest -v

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       quality:
-        description: "Manim render quality preset (l=480p, m=720p, h=1080p)"
+        description: "Manim render quality preset: l for 480p, m for 720p, or h for 1080p"
         required: true
         default: "l"
         type: choice
@@ -40,7 +40,7 @@ jobs:
           cache: "pip"
           cache-dependency-path: requirements.txt
 
-      - name: Install system dependencies for Manim (Cairo/Pango/FFmpeg)
+      - name: Install system dependencies for Manim using Cairo, Pango, and FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \

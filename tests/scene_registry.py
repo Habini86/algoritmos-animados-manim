@@ -24,15 +24,15 @@ from manim.animation.animation import prepare_animation
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# (category_dir, script_filename, scene_class_name)
+# Each entry stores category_dir, script_filename, and scene_class_name
 EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
-    # algoritmo_de_ordenacao (5 scripts, 5 scenes)
+    # algoritmo_de_ordenacao: 5 scripts and 5 scenes
     ("algoritmo_de_ordenacao", "bubble_sort.py", "BubbleSortScene"),
     ("algoritmo_de_ordenacao", "insertion_sort.py", "InsertionSortScene"),
     ("algoritmo_de_ordenacao", "merge_sort.py", "MergeSortScene"),
     ("algoritmo_de_ordenacao", "quick_sort.py", "QuickSortScene"),
     ("algoritmo_de_ordenacao", "selection_sort.py", "SelectionSortScene"),
-    # arvores_binarias (6 scripts, 9 scenes)
+    # arvores_binarias: 6 scripts and 9 scenes
     ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoLL"),
     ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoRR"),
     ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoLR"),
@@ -42,16 +42,16 @@ EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
     ("arvores_binarias", "bst_insercao_animada.py", "BSTInsercaoAnimada"),
     ("arvores_binarias", "bst_remocao.py", "BSTRemocao"),
     ("arvores_binarias", "rubro_negra.py", "ArvoreRubroNegra"),
-    # estruturas_de_dados (3 scripts, 3 scenes)
+    # estruturas_de_dados: 3 scripts and 3 scenes
     ("estruturas_de_dados", "heap_operations.py", "HeapDidaticaScene"),
     ("estruturas_de_dados", "queue_operations.py", "QueueOperationsScene"),
     ("estruturas_de_dados", "stack_operations.py", "StackOperationsScene"),
-    # grafos (2 scripts, 4 scenes)
+    # grafos: 2 scripts and 4 scenes
     ("grafos", "dijkstra_bellmanford.py", "GrafoDijkstra"),
     ("grafos", "dijkstra_bellmanford.py", "GrafoBellmanFord"),
     ("grafos", "grafos.py", "GrafoBFS"),
     ("grafos", "grafos.py", "GrafoDFS"),
-    # listas (9 scripts, 9 scenes)
+    # listas: 9 scripts and 9 scenes
     ("listas", "lista_atualizacao.py", "ListaAtualizacao"),
     ("listas", "lista_circular_insercao.py", "ListaCircularInsercao"),
     ("listas", "lista_circular_percurso.py", "ListaCircularPercurso"),
@@ -61,7 +61,7 @@ EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
     ("listas", "lista_remocao.py", "ListaRemocao"),
     ("listas", "lista_simples_percurso.py", "ListaSimplesPercurso"),
     ("listas", "lista_simples_rotacao.py", "ListaSimplesRotacao"),
-    # pesquisa (2 scripts, 2 scenes)
+    # pesquisa: 2 scripts and 2 scenes
     ("pesquisa", "pesquisa_binaria.py", "PesquisaBinaria"),
     ("pesquisa", "pesquisa_sequencial.py", "PesquisaSequencial"),
 )
@@ -118,7 +118,7 @@ def get_scene_class(category: str, filename: str, scene_name: str) -> type[Scene
 
 
 def _apply_fast_animation(scene: Scene, anim: Any) -> None:
-    """Apply an animation's structural effect without O(2^k) Bezier align_data deepcopy."""
+    """Apply an animation's structural effect without exponential Bezier align_data deepcopy."""
     if isinstance(anim, AnimationGroup):
         for sub in anim.animations:
             _apply_fast_animation(scene, sub)
@@ -157,7 +157,7 @@ def _apply_fast_animation(scene: Scene, anim: Any) -> None:
 
 
 def run_scene_dry_run(scene_cls: type[Scene], media_dir: Path) -> dict[str, int]:
-    """Execute a scene's full construct() with compiled animations and record behavior counters."""
+    """Execute a scene's full construct method with compiled animations and record behavior counters."""
     config_overrides: dict[str, Any] = {
         "dry_run": True,
         "write_to_movie": False,

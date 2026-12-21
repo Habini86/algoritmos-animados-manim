@@ -15,7 +15,7 @@ def _inorder_values(node) -> list:
 def _assert_all_avl_balanced(node, bf_fn) -> None:
     if node is None:
         return
-    assert abs(bf_fn(node)) <= 1, f"AVL invariant violated at node {node.value} (bf={bf_fn(node)})"
+    assert abs(bf_fn(node)) <= 1, f"AVL invariant violated at node {node.value} with balance factor {bf_fn(node)}"
     _assert_all_avl_balanced(node.left, bf_fn)
     _assert_all_avl_balanced(node.right, bf_fn)
 
@@ -225,19 +225,19 @@ def test_bst_insert_and_remove_all_cases() -> None:
     assert removed is None
     assert _inorder_values(root) == sorted(values)
 
-    # Case 1: leaf removal (0)
+    # Case 1: leaf removal for value 0
     root, removed = mod.remove_bst(root, 0)
     assert removed is not None and removed.value == 0
     remaining = [v for v in values if v != 0]
     assert _inorder_values(root) == sorted(remaining)
 
-    # Case 2: two-child removal (root 7)
+    # Case 2: two-child removal for root 7
     root, removed = mod.remove_bst(root, 7)
     assert removed is not None
     remaining = [v for v in remaining if v != 7]
     assert _inorder_values(root) == sorted(remaining)
 
-    # Case 3: one-child removal (10 after removing 9's right? Use fresh tree for deterministic 1-child)
+    # Case 3: one-child removal using a fresh tree for deterministic behavior
     one_child_root = None
     for v in [10, 5, 2]:
         one_child_root = mod.insert_bst(one_child_root, v)
