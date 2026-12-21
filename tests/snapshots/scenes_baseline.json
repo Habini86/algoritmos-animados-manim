@@ -1,0 +1,162 @@
+{
+  "algoritmo_de_ordenacao/bubble_sort.py::BubbleSortScene": {
+    "mobjects_at_end": 0,
+    "play_count": 33,
+    "wait_count": 24
+  },
+  "algoritmo_de_ordenacao/insertion_sort.py::InsertionSortScene": {
+    "mobjects_at_end": 8,
+    "play_count": 80,
+    "wait_count": 45
+  },
+  "algoritmo_de_ordenacao/merge_sort.py::MergeSortScene": {
+    "mobjects_at_end": 10,
+    "play_count": 143,
+    "wait_count": 55
+  },
+  "algoritmo_de_ordenacao/quick_sort.py::QuickSortScene": {
+    "mobjects_at_end": 0,
+    "play_count": 130,
+    "wait_count": 64
+  },
+  "algoritmo_de_ordenacao/selection_sort.py::SelectionSortScene": {
+    "mobjects_at_end": 2,
+    "play_count": 53,
+    "wait_count": 20
+  },
+  "arvores_binarias/avl_rotacoes.py::AVLRotacaoLL": {
+    "mobjects_at_end": 1,
+    "play_count": 29,
+    "wait_count": 8
+  },
+  "arvores_binarias/avl_rotacoes.py::AVLRotacaoLR": {
+    "mobjects_at_end": 1,
+    "play_count": 32,
+    "wait_count": 8
+  },
+  "arvores_binarias/avl_rotacoes.py::AVLRotacaoRL": {
+    "mobjects_at_end": 1,
+    "play_count": 32,
+    "wait_count": 8
+  },
+  "arvores_binarias/avl_rotacoes.py::AVLRotacaoRR": {
+    "mobjects_at_end": 1,
+    "play_count": 29,
+    "wait_count": 8
+  },
+  "arvores_binarias/binary_tree_traversals.py::BinaryTreeTraversalsScene": {
+    "mobjects_at_end": 18,
+    "play_count": 48,
+    "wait_count": 25
+  },
+  "arvores_binarias/bst_busca.py::BSTBusca": {
+    "mobjects_at_end": 10,
+    "play_count": 19,
+    "wait_count": 8
+  },
+  "arvores_binarias/bst_insercao_animada.py::BSTInsercaoAnimada": {
+    "mobjects_at_end": 16,
+    "play_count": 87,
+    "wait_count": 31
+  },
+  "arvores_binarias/bst_remocao.py::BSTRemocao": {
+    "mobjects_at_end": 9,
+    "play_count": 21,
+    "wait_count": 5
+  },
+  "arvores_binarias/rubro_negra.py::ArvoreRubroNegra": {
+    "mobjects_at_end": 0,
+    "play_count": 68,
+    "wait_count": 26
+  },
+  "estruturas_de_dados/heap_operations.py::HeapDidaticaScene": {
+    "mobjects_at_end": 41,
+    "play_count": 89,
+    "wait_count": 43
+  },
+  "estruturas_de_dados/queue_operations.py::QueueOperationsScene": {
+    "mobjects_at_end": 3,
+    "play_count": 39,
+    "wait_count": 12
+  },
+  "estruturas_de_dados/stack_operations.py::StackOperationsScene": {
+    "mobjects_at_end": 4,
+    "play_count": 56,
+    "wait_count": 19
+  },
+  "grafos/dijkstra_bellmanford.py::GrafoBellmanFord": {
+    "mobjects_at_end": 0,
+    "play_count": 102,
+    "wait_count": 18
+  },
+  "grafos/dijkstra_bellmanford.py::GrafoDijkstra": {
+    "mobjects_at_end": 0,
+    "play_count": 130,
+    "wait_count": 22
+  },
+  "grafos/grafos.py::GrafoBFS": {
+    "mobjects_at_end": 0,
+    "play_count": 66,
+    "wait_count": 18
+  },
+  "grafos/grafos.py::GrafoDFS": {
+    "mobjects_at_end": 0,
+    "play_count": 88,
+    "wait_count": 2
+  },
+  "listas/lista_atualizacao.py::ListaAtualizacao": {
+    "mobjects_at_end": 6,
+    "play_count": 10,
+    "wait_count": 4
+  },
+  "listas/lista_circular_insercao.py::ListaCircularInsercao": {
+    "mobjects_at_end": 9,
+    "play_count": 23,
+    "wait_count": 6
+  },
+  "listas/lista_circular_percurso.py::ListaCircularPercurso": {
+    "mobjects_at_end": 4,
+    "play_count": 26,
+    "wait_count": 2
+  },
+  "listas/lista_circular_remocao.py::ListaCircularRemocao": {
+    "mobjects_at_end": 9,
+    "play_count": 21,
+    "wait_count": 6
+  },
+  "listas/lista_circular_rotacao.py::ListaCircularRotacao": {
+    "mobjects_at_end": 6,
+    "play_count": 22,
+    "wait_count": 2
+  },
+  "listas/lista_insercao.py::ListaInsercao": {
+    "mobjects_at_end": 2,
+    "play_count": 14,
+    "wait_count": 4
+  },
+  "listas/lista_remocao.py::ListaRemocao": {
+    "mobjects_at_end": 10,
+    "play_count": 11,
+    "wait_count": 4
+  },
+  "listas/lista_simples_percurso.py::ListaSimplesPercurso": {
+    "mobjects_at_end": 4,
+    "play_count": 24,
+    "wait_count": 2
+  },
+  "listas/lista_simples_rotacao.py::ListaSimplesRotacao": {
+    "mobjects_at_end": 13,
+    "play_count": 15,
+    "wait_count": 1
+  },
+  "pesquisa/pesquisa_binaria.py::PesquisaBinaria": {
+    "mobjects_at_end": 2,
+    "play_count": 34,
+    "wait_count": 11
+  },
+  "pesquisa/pesquisa_sequencial.py::PesquisaSequencial": {
+    "mobjects_at_end": 2,
+    "play_count": 30,
+    "wait_count": 12
+  }
+}

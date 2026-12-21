@@ -1,0 +1,96 @@
+name: Render Release Videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Manim render quality preset (l=480p, m=720p, h=1080p)"
+        required: true
+        default: "l"
+        type: choice
+        options:
+          - l
+          - m
+          - h
+      scene_filter:
+        description: "Module folder to render or 'all'"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - pesquisa
+          - listas
+          - estruturas_de_dados
+          - algoritmo_de_ordenacao
+          - arvores_binarias
+          - grafos
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install system dependencies for Manim (Cairo/Pango/FFmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcairo2-dev \
+            libpango1.0-dev \
+            pkg-config \
+            ffmpeg \
+            fonts-dejavu-core
+
+      - name: Install Manim
+        run: pip install -r requirements.txt
+
+      - name: Render selected scenes
+        env:
+          QUALITY: ${{ inputs.quality }}
+          SCENE_FILTER: ${{ inputs.scene_filter }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "tests")
+          from scene_registry import EXPECTED_SCENES
+
+          quality = os.environ["QUALITY"]
+          scene_filter = os.environ["SCENE_FILTER"]
+          out_dir = Path("release_videos")
+          out_dir.mkdir(exist_ok=True)
+
+          targets = [
+              item for item in EXPECTED_SCENES
+              if scene_filter == "all" or item[0] == scene_filter
+          ]
+          for category, filename, scene_name in targets:
+              cmd = [
+                  "manim",
+                  f"-q{quality}",
+                  "--media_dir", str(out_dir / category),
+                  f"{category}/{filename}",
+                  scene_name,
+              ]
+              print("Running:", " ".join(cmd), flush=True)
+              subprocess.run(cmd, check=True)
+          PY
+
+      - name: Upload rendered video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-videos-q${{ inputs.quality }}-${{ inputs.scene_filter }}
+          path: release_videos/**/*.mp4
+          if-no-files-found: error
