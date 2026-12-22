@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 
 class ListaInsercao(Scene):
@@ -13,17 +14,17 @@ class ListaInsercao(Scene):
             *[Square(side_length=1).set_stroke(WHITE).shift(RIGHT * i) for i in range(len(valores))]
         )
         textos = VGroup(
-            *[Text(str(n), font="Consolas").scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
+            *[Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
         )
         grupo = VGroup(caixas, textos).move_to(ORIGIN)
 
         # Índices
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
+            *[Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
         )
 
         # Legenda inferior
-        legenda = Text(f"Inserindo {novo} na posição {pos}", font="Consolas", font_size=28)
+        legenda = Text(f"Inserindo {novo} na posição {pos}", font=FONT_MONO, font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
         self.play(Create(caixas), Write(textos))
@@ -31,7 +32,7 @@ class ListaInsercao(Scene):
         self.play(Write(legenda))
         intro = Text(
             f"Inserção: inserir {novo} na posição {pos}",
-            font="Consolas", font_size=24
+            font=FONT_MONO, font_size=24
         )
         intro.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, intro))
@@ -50,11 +51,11 @@ class ListaInsercao(Scene):
         seta = Arrow(ORIGIN, DOWN * 0.6, buff=0, color=YELLOW, stroke_width=4).next_to(
             alvo_anchor, UP, buff=0.05
         )
-        rot_seta = Text("Posição de inserção", font="Consolas", font_size=20, color=YELLOW).next_to(
+        rot_seta = Text("Posição de inserção", font=FONT_MONO, font_size=20, color=YELLOW).next_to(
             seta, UP, buff=0.12
         )
         self.play(FadeIn(seta), Write(rot_seta))
-        passo1 = Text("Abrir espaço deslocando elementos à direita", font="Consolas", font_size=22)
+        passo1 = Text("Abrir espaço deslocando elementos à direita", font=FONT_MONO, font_size=22)
         passo1.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, passo1))
         self.wait(0.5)
@@ -79,16 +80,16 @@ class ListaInsercao(Scene):
             alvo_pos = caixas[-1].get_center() + RIGHT * dx
 
         nova_caixa = Square(side_length=1).set_stroke(WHITE).move_to(alvo_pos)
-        novo_texto = Text(str(novo), font="Consolas").scale(0.6).move_to(alvo_pos)
+        novo_texto = Text(str(novo), font=FONT_MONO).scale(0.6).move_to(alvo_pos)
 
         self.play(FadeIn(nova_caixa), Write(novo_texto))
-        passo2 = Text(f"Inserido {novo} na posição {pos}", font="Consolas", font_size=24, color=GREEN)
+        passo2 = Text(f"Inserido {novo} na posição {pos}", font=FONT_MONO, font_size=24, color=GREEN)
         passo2.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, passo2))
         self.wait(0.6)
 
         # Atualiza a legenda
-        leg2 = Text("Lista após inserção", font="Consolas", font_size=28)
+        leg2 = Text("Lista após inserção", font=FONT_MONO, font_size=28)
         leg2.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, leg2))
 
@@ -97,7 +98,7 @@ class ListaInsercao(Scene):
         caixas_atuais.sort(key=lambda m: m.get_center()[0])
         novos_indices = VGroup(
             *[
-                Text(str(i), font="Consolas").scale(0.4).next_to(m, DOWN, buff=0.2)
+                Text(str(i), font=FONT_MONO).scale(0.4).next_to(m, DOWN, buff=0.2)
                 for i, m in enumerate(caixas_atuais)
             ]
         )

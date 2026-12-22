@@ -1,8 +1,10 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 
 class SelectionSortScene(Scene):
     def construct(self):
-        array = [8, 7, 3, 9, 4]
+        array = get_int_list([8, 7, 3, 9, 4])
         n = len(array)
 
         # Configuração inicial
@@ -11,11 +13,11 @@ class SelectionSortScene(Scene):
             for i in range(n)
         ])
         numbers = VGroup(*[
-            Text(str(num), font="Consolas").move_to(squares[i].get_center())
+            Text(str(num), font=FONT_MONO).move_to(squares[i].get_center())
             for i, num in enumerate(array)
         ])
         indices = VGroup(*[
-            Text(f"[{i}]", font_size=18, color=GRAY, font="Consolas").next_to(squares[i], DOWN, buff=0.2)
+            Text(f"[{i}]", font_size=18, color=GRAY, font=FONT_MONO).next_to(squares[i], DOWN, buff=0.2)
             for i in range(n)
         ])
         
@@ -110,7 +112,7 @@ class SelectionSortScene(Scene):
             "O Selection Sort garante que a parte esquerda (verde)\n"
             "cresce um elemento por vez até cobrir a lista."
         )
-        final_explanation = Paragraph(final_text, alignment="center", font="Consolas", font_size=24).next_to(group, UP, buff=1.5)
+        final_explanation = Paragraph(final_text, alignment="center", font=FONT_MONO, font_size=24).next_to(group, UP, buff=1.5)
         self.play(FadeIn(final_explanation))
         self.wait(5)
 
@@ -120,8 +122,8 @@ class SelectionSortScene(Scene):
             self.remove(old_text_obj) # Remove instantâneo é menos cansativo que FadeOut em loops rápidos
         
         new_text = Paragraph(
-            new_content, alignment="center", font_size=22, font="Consolas"
-        ).set_max_width(11).next_to(ref_obj, UP, buff=1.5) # Buff menor aproxima o texto
+            new_content, alignment="center", font_size=22, font=FONT_MONO
+        ).set(max_width=11).next_to(ref_obj, UP, buff=1.5) # Buff menor aproxima o texto
         
         self.add(new_text)
         return new_text

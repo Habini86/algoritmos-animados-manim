@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import heapq
 
 # Grafo ponderado usado nos dois algoritmos (5 vertices para simplificar)
@@ -183,13 +184,13 @@ class _BaseWeighted(Scene):
                 "stroke_width": 2,
             },
             edge_config={"stroke_color": self.COR_EDGE_DEFAULT, "stroke_width": 3},
-            labels={v: Text(v, font="Consolas", font_size=26, color=WHITE).set_stroke(BLACK, 6, background=True) for v in VERTICES},
+            labels={v: Text(v, font=FONT_MONO, font_size=26, color=WHITE).set_stroke(BLACK, 6, background=True) for v in VERTICES},
         )
         weight_labels = VGroup()
         for u, v, w in EDGES_W:
             ek = self.edge_key(g, u, v)
             pos = g.edges[ek].get_center()
-            lbl = Text(str(w), font="Consolas", font_size=22, color=YELLOW).set_stroke(BLACK, 3, background=True)
+            lbl = Text(str(w), font=FONT_MONO, font_size=22, color=YELLOW).set_stroke(BLACK, 3, background=True)
             lbl.move_to(pos)
             weight_labels.add(lbl)
         return g, weight_labels
@@ -199,22 +200,22 @@ class _BaseWeighted(Scene):
 
     def table_panel(self, dist, pred, visited, highlight=None):
         highlight = highlight or set()
-        row_vertices = [Text("Vertice", font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-        row_dist = [Text("Distancia", font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-        row_pred = [Text("Predecessor", font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+        row_vertices = [Text("Vertice", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+        row_dist = [Text("Distancia", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+        row_pred = [Text("Predecessor", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
 
         for v in VERTICES:
             visited_txt = "*" if v in visited else ""
             color_v = RED if v in visited else WHITE
-            row_vertices.append(Text(f"{v}{visited_txt}", font="Consolas", font_size=22, color=color_v).set_stroke(BLACK, 2, background=True))
+            row_vertices.append(Text(f"{v}{visited_txt}", font=FONT_MONO, font_size=22, color=color_v).set_stroke(BLACK, 2, background=True))
 
             val = dist[v]
             txt_val = "inf" if val == float("inf") else str(val)
-            row_dist.append(Text(txt_val, font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
+            row_dist.append(Text(txt_val, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
 
             pv = pred.get(v)
             txt_p = "-" if pv is None else pv
-            row_pred.append(Text(txt_p, font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
+            row_pred.append(Text(txt_p, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
 
         data = [row_vertices, row_dist, row_pred]
         table = MobjectTable(
@@ -241,7 +242,7 @@ class GrafoDijkstra(_BaseWeighted):
     TITULO = "Dijkstra"
 
     def construct(self):
-        legenda = Text(f"Dijkstra (origem A)", font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text(f"Dijkstra (origem A)", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g, weights = self.setup_graph()
@@ -256,11 +257,11 @@ class GrafoDijkstra(_BaseWeighted):
         queue_panel = VGroup()
 
         def build_queue_panel(heap_state):
-            title = Text("Fila (min-heap)", font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text("Fila (min-heap)", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             for dist_v, node in sorted(heap_state):
                 rect = RoundedRectangle(corner_radius=0.08, width=0.9, height=0.55, fill_opacity=0.9, fill_color=GRAY, stroke_color=WHITE, stroke_width=2)
-                txt = Text(f"{node}:{dist_v}", font="Consolas", font_size=20, color=BLACK).set_stroke(WHITE, 2, background=True)
+                txt = Text(f"{node}:{dist_v}", font=FONT_MONO, font_size=20, color=BLACK).set_stroke(WHITE, 2, background=True)
                 txt.move_to(rect.get_center())
                 boxes.add(VGroup(rect, txt))
             if len(boxes) > 0:
@@ -281,7 +282,7 @@ class GrafoDijkstra(_BaseWeighted):
         highlights = VGroup()
 
         for st in steps:
-            msg = Text(st["msg"], font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+            msg = Text(st["msg"], font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
             self.play(Transform(legenda, msg), run_time=self.rt(0.5))
             new_panel, new_hl = self.table_panel(st["dist"], st["pred"], st["visited"], st.get("highlight"))
             self.play(Transform(panel, new_panel), run_time=self.rt(0.5))
@@ -299,7 +300,7 @@ class GrafoDijkstra(_BaseWeighted):
                 relax = st.get("relax")
                 if relax and relax["improved"]:
                     self.play(g.edges[ek].animate.set_stroke(self.COR_IMPROVE, width=6), run_time=self.rt(0.35))
-                    info = Text(f"{relax['old']} -> {relax['new']}", font="Consolas", font_size=20, color=GREEN).set_stroke(BLACK, 2, background=True)
+                    info = Text(f"{relax['old']} -> {relax['new']}", font=FONT_MONO, font_size=20, color=GREEN).set_stroke(BLACK, 2, background=True)
                     info.next_to(g[relax["v"]], UP, buff=0.18)
                     self.play(FadeIn(info), run_time=self.rt(0.25))
                     self.play(g[relax["v"]].animate.set_fill(self.COR_NODE, opacity=1), run_time=self.rt(0.35))
@@ -308,7 +309,7 @@ class GrafoDijkstra(_BaseWeighted):
                     self.play(g.edges[ek].animate.set_stroke(self.COR_EDGE_DEFAULT, width=3), run_time=self.rt(0.3))
             self.wait(self.rt(0.05))
 
-        fim = Text("Dijkstra concluído", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text("Dijkstra concluído", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(0.8))
         self.play(FadeOut(g), FadeOut(weights), FadeOut(panel), FadeOut(highlights), FadeOut(queue_panel), FadeOut(legenda), run_time=self.rt(0.8))
@@ -318,7 +319,7 @@ class GrafoBellmanFord(_BaseWeighted):
     TITULO = "Bellman-Ford"
 
     def construct(self):
-        legenda = Text(f"Bellman-Ford (origem A)", font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text(f"Bellman-Ford (origem A)", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g, weights = self.setup_graph()
@@ -333,7 +334,7 @@ class GrafoBellmanFord(_BaseWeighted):
         highlights = VGroup()
 
         for st in steps:
-            msg = Text(st["msg"], font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+            msg = Text(st["msg"], font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
             self.play(Transform(legenda, msg), run_time=self.rt(0.5))
             new_panel, new_hl = self.table_panel(st["dist"], st["pred"], st["visited"], st.get("highlight"))
             self.play(Transform(panel, new_panel), run_time=self.rt(0.5))
@@ -349,7 +350,7 @@ class GrafoBellmanFord(_BaseWeighted):
                 relax = st.get("relax")
                 if relax and relax["improved"]:
                     self.play(g.edges[ek].animate.set_stroke(self.COR_IMPROVE, width=6), run_time=self.rt(0.35))
-                    info = Text(f"{relax['old']} -> {relax['new']}", font="Consolas", font_size=20, color=GREEN).set_stroke(BLACK, 2, background=True)
+                    info = Text(f"{relax['old']} -> {relax['new']}", font=FONT_MONO, font_size=20, color=GREEN).set_stroke(BLACK, 2, background=True)
                     info.next_to(g[relax["v"]], UP, buff=0.18)
                     self.play(FadeIn(info), run_time=self.rt(0.25))
                     self.play(g[relax["v"]].animate.set_fill(self.COR_NODE, opacity=1), run_time=self.rt(0.35))
@@ -358,7 +359,7 @@ class GrafoBellmanFord(_BaseWeighted):
                     self.play(g.edges[ek].animate.set_stroke(self.COR_EDGE_DEFAULT, width=3), run_time=self.rt(0.3))
             self.wait(self.rt(0.05))
 
-        fim = Text("Bellman-Ford concluído", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text("Bellman-Ford concluído", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(0.8))
         self.play(FadeOut(g), FadeOut(weights), FadeOut(panel), FadeOut(legenda), run_time=self.rt(0.8))

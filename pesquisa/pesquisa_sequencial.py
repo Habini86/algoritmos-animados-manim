@@ -1,9 +1,10 @@
 from manim import *
+from dsa_manim.params import get_int_list, get_int_param
 
 class PesquisaSequencial(Scene):
     def construct(self):
-        numeros = [1, 3, 5, 7, 9, 11, 13, 15]
-        alvo = 9
+        numeros = get_int_list([1, 3, 5, 7, 9, 11, 13, 15])
+        alvo = get_int_param(9)
 
         # Criação dos quadrados e números
         caixas = VGroup(*[
@@ -61,7 +62,7 @@ class PesquisaSequencial(Scene):
 
             if n == alvo:
                 self.play(destaque.animate.set_fill(GREEN, opacity=0.7))
-                achou = Text(f"Encontrado na posição {i}! ✅", font_size=28, color=GREEN)
+                achou = Text(f"Encontrado na posição {i}!", font_size=28, color=GREEN)
                 achou.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, achou))
                 self.wait(1.0)

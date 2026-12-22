@@ -39,12 +39,21 @@ Students often understand the high-level idea of an algorithm while struggling t
 ```bash
 git clone https://github.com/Habini86/algoritmos-animados-manim.git
 cd algoritmos-animados-manim
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ### 3. Render Any Animation
 
-Use Manim's `-qh` flag for 1080p high quality, or `-ql` for fast 480p previews:
+You can render scenes using the unified `dsa-manim` CLI runner, which resolves cross-platform fonts automatically and supports custom input datasets on sorting, search, and tree scenes:
+
+```bash
+dsa-manim list
+dsa-manim render bubble_sort --quality low --data "5,2,9,1"
+dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6
+dsa-manim render GrafoDijkstra --quality high
+```
+
+You can also invoke Manim directly using `-qh` for 1080p high quality, or `-ql` for fast 480p previews:
 
 ```bash
 manim -qh algoritmo_de_ordenacao/bubble_sort.py BubbleSortScene
@@ -59,8 +68,8 @@ Rendered videos are saved inside Manim's default `media/` output directory.
 Engineering progress and planned improvements are tracked publicly in [GitHub Issues](https://github.com/Habini86/algoritmos-animados-manim/issues):
 
 - Completed: automated `pytest` test suite covering scene inventory, pure algorithm logic, a 32-scene dry-run baseline oracle, and 6 PNG smoke renders in GitHub Actions CI.
+- Completed: cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
 - Refactor duplicated tree layout, array, and caption helpers into a reusable shared Manim package.
-- Replace hardcoded Windows font references for `Consolas` and `Arial` with cross-platform defaults and add a parameterized CLI runner.
 - Add bilingual localization for English and Brazilian Portuguese on-screen scene captions.
 - Expand curriculum coverage with Kruskal and Prim MST, A\* Search, Hash Tables, and Dynamic Programming scenes.
 
@@ -105,15 +114,21 @@ Para melhor compreensão, recomenda-se assistir aos vídeos partindo das estrutu
 
 ### Como executar localmente
 
-1. Instale as dependências — requer Python `>=3.10` e as dependências de sistema do Manim usando FFmpeg:
+1. Instale o pacote e as dependências — requer Python `>=3.10` e as dependências de sistema do Manim usando FFmpeg:
    ```bash
-   pip install -r requirements.txt
+   pip install -e .
    ```
-2. Renderize qualquer cena informando o arquivo e o nome da classe, usando `-qh` para 1080p ou `-ql` para prévia rápida em 480p:
+2. Liste ou renderize qualquer cena usando a CLI `dsa-manim`, que seleciona fontes compatíveis com o sistema operacional e aceita entradas customizadas em cenas de ordenação, pesquisa e árvores:
+   ```bash
+   dsa-manim list
+   dsa-manim render bubble_sort --quality low --data "5,2,9,1"
+   dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6
+   ```
+3. Se preferir, execute o Manim diretamente usando `-qh` para 1080p ou `-ql` para prévia rápida em 480p:
    ```bash
    manim -qh algoritmo_de_ordenacao/bubble_sort.py BubbleSortScene
    ```
-3. O vídeo gerado ficará disponível na pasta padrão `media/` do Manim.
+4. O vídeo gerado ficará disponível na pasta padrão `media/` do Manim.
 
 ### Origem Acadêmica
 

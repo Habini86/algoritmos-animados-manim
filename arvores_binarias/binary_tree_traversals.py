@@ -1,9 +1,10 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 class BinaryTreeTraversalsScene(MovingCameraScene):
     def construct(self):
         # Título
-        title = Text("Percursos em Árvores Binárias", font_size=36, font="Consolas")
+        title = Text("Percursos em Árvores Binárias", font_size=36, font=FONT_MONO)
         title.to_edge(UP)
         self.play(Write(title))
         self.wait(1)
@@ -27,7 +28,7 @@ class BinaryTreeTraversalsScene(MovingCameraScene):
             circle.move_to(data['pos'])
             
             # Texto com fundo para melhor visibilidade
-            text = Text(data['value'], font_size=28, font="Consolas", color=WHITE, weight=BOLD)
+            text = Text(data['value'], font_size=28, font=FONT_MONO, color=WHITE, weight=BOLD)
             text.move_to(circle.get_center())
             
             # Adiciona um fundo circular escuro atrás do texto
@@ -69,7 +70,7 @@ class BinaryTreeTraversalsScene(MovingCameraScene):
         # Função auxiliar para mostrar o nome do percurso no topo
         def show_traversal(traversal_name, traversal_desc, color, order):
             # Texto fixo no topo com descrição (relativo à câmera)
-            top_text = Text(f"{traversal_name}: {traversal_desc}", font_size=28, color=color, font="Consolas")
+            top_text = Text(f"{traversal_name}: {traversal_desc}", font_size=28, color=color, font=FONT_MONO)
             top_text.move_to(self.camera.frame.get_center() + UP * 2.5)
             self.play(FadeIn(top_text), run_time=0.5)
 
@@ -83,7 +84,7 @@ class BinaryTreeTraversalsScene(MovingCameraScene):
                 new_text = Text(
                     f"{traversal_name}: " + " → ".join(visited), 
                     font_size=24, 
-                    font="Consolas",
+                    font=FONT_MONO,
                     color=color
                 )
                 new_text.move_to(self.camera.frame.get_center() + DOWN * 2.8)
@@ -171,8 +172,8 @@ class BinaryTreeTraversalsScene(MovingCameraScene):
             alignment="left",
             font_size=20,
             line_spacing=0.8,
-            font="Consolas"
-        ).set_max_width(11)
+            font=FONT_MONO
+        ).set(max_width=11)
         final_explanation.move_to(self.camera.frame.get_center())
 
         self.play(FadeIn(final_explanation), run_time=1.2)

@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 
 class ListaAtualizacao(Scene):
@@ -14,7 +15,7 @@ class ListaAtualizacao(Scene):
         )
         textos = VGroup(
             *[
-                Text(str(n), font="Consolas").scale(0.6).move_to(caixas[i].get_center())
+                Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center())
                 for i, n in enumerate(valores)
             ]
         )
@@ -22,11 +23,11 @@ class ListaAtualizacao(Scene):
 
         # Índices
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
+            *[Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
         )
 
         # Legenda inferior inicial
-        legenda = Text(f"Atualizando posição {pos}", font="Consolas", font_size=28)
+        legenda = Text(f"Atualizando posição {pos}", font=FONT_MONO, font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
         self.play(Create(caixas), Write(textos))
@@ -38,7 +39,7 @@ class ListaAtualizacao(Scene):
         if pos < 0 or pos >= len(valores):
             invalida = Text(
                 f"Posição {pos} inválida para atualização",
-                font="Consolas", font_size=28, color=RED,
+                font=FONT_MONO, font_size=28, color=RED,
             )
             invalida.next_to(grupo, DOWN * 2.5)
             self.play(Transform(legenda, invalida))
@@ -51,7 +52,7 @@ class ListaAtualizacao(Scene):
         seta = Arrow(ORIGIN, DOWN * 0.6, buff=0, color=YELLOW, stroke_width=4).next_to(
             alvo_caixa, UP, buff=0.05
         )
-        rot_seta = Text("Atualizar", font="Consolas", font_size=20, color=YELLOW).next_to(
+        rot_seta = Text("Atualizar", font=FONT_MONO, font_size=20, color=YELLOW).next_to(
             seta, UP, buff=0.12
         )
         self.play(FadeIn(seta), Write(rot_seta))
@@ -63,11 +64,11 @@ class ListaAtualizacao(Scene):
 
         # Texto antigo e novo
         antigo_texto = textos[pos]
-        novo_texto = Text(str(novo), font="Consolas").scale(0.6).move_to(alvo_caixa.get_center())
+        novo_texto = Text(str(novo), font=FONT_MONO).scale(0.6).move_to(alvo_caixa.get_center())
 
         leg2 = Text(
             f"Posição {pos}: {antigo_texto.text} → {novo}",
-            font="Consolas", font_size=28
+            font=FONT_MONO, font_size=28
         )
         leg2.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, leg2))
@@ -84,7 +85,7 @@ class ListaAtualizacao(Scene):
         # Limpa indicadores
         self.play(FadeOut(seta), FadeOut(rot_seta), FadeOut(destaque))
 
-        leg3 = Text("Lista após atualização", font="Consolas", font_size=28)
+        leg3 = Text("Lista após atualização", font=FONT_MONO, font_size=28)
         leg3.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, leg3))
 

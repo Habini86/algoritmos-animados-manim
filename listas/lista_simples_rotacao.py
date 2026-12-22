@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -17,7 +18,7 @@ class ListaSimplesRotacao(Scene):
             *[Rectangle(width=node_w, height=node_h).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
         )
 
         def seta_linear(i, j, color=GRAY):
@@ -28,15 +29,15 @@ class ListaSimplesRotacao(Scene):
         arestas = VGroup(*[seta_linear(i, i + 1) for i in range(n - 1)])
 
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
+            *[Text(str(i), font=FONT_MONO).scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
         )
 
         base_group = VGroup(nos, textos, indices, arestas)
 
         head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(nos[0], UP, buff=0.05)
-        head_label = Text("head", font="Consolas", font_size=16, color=YELLOW).next_to(head_arrow, UP, buff=0.12)
+        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(head_arrow, UP, buff=0.12)
 
-        legenda = Text("Rotacao (lista simples)", font="Consolas", font_size=24)
+        legenda = Text("Rotacao (lista simples)", font=FONT_MONO, font_size=24)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
         # Apresentação
@@ -47,7 +48,7 @@ class ListaSimplesRotacao(Scene):
         self.play(Write(legenda))
 
         # Rotação por 1: move o primeiro nó para o fim
-        leg_r1 = Text("Rotacionar 1: primeiro vai ao fim", font="Consolas", font_size=22, color=YELLOW)
+        leg_r1 = Text("Rotacionar 1: primeiro vai ao fim", font=FONT_MONO, font_size=22, color=YELLOW)
         leg_r1.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, leg_r1))
 
@@ -85,7 +86,7 @@ class ListaSimplesRotacao(Scene):
         arestas = VGroup(*[seta_linear(i, i + 1) for i in range(n - 1)])
         self.play(*[Create(a) for a in arestas], run_time=0.5)
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
+            *[Text(str(i), font=FONT_MONO).scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
         )
         self.play(Write(indices), run_time=0.3)
 
@@ -93,7 +94,7 @@ class ListaSimplesRotacao(Scene):
         self.play(head_arrow.animate.next_to(nos[0], UP, buff=0.05), head_label.animate.next_to(head_arrow, UP, buff=0.12))
         self.play(Indicate(nos[0], color=YELLOW), run_time=0.4)
 
-        fim = Text("Rotacao concluida", font="Consolas", font_size=24, color=GREEN)
+        fim = Text("Rotacao concluida", font=FONT_MONO, font_size=24, color=GREEN)
         fim.next_to(VGroup(nos, textos, indices, arestas), DOWN, buff=0.6)
         self.play(Transform(legenda, fim))
         self.wait(0.6)

@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -23,7 +24,7 @@ class ListaCircularInsercao(Scene):
             *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
         )
 
         # Arestas formando um ciclo (i -> i+1, ultimo -> primeiro)
@@ -38,12 +39,12 @@ class ListaCircularInsercao(Scene):
         head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(
             nos[0], UP, buff=0.05
         )
-        head_label = Text("head", font="Consolas", font_size=16, color=YELLOW).next_to(
+        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(
             head_arrow, UP, buff=0.12
         )
 
         # Legenda
-        legenda = Text(f"Inserir {novo} após {alvo}", font="Consolas", font_size=24)
+        legenda = Text(f"Inserir {novo} após {alvo}", font=FONT_MONO, font_size=24)
         base_group = VGroup(nos, textos, arestas)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
@@ -59,7 +60,7 @@ class ListaCircularInsercao(Scene):
         for i, v in enumerate(valores):
             destaque = nos[i].copy().set_fill(YELLOW, opacity=0.35)
             self.play(FadeIn(destaque), run_time=0.22)
-            leg2 = Text(f"Visitando {v}", font="Consolas", font_size=22)
+            leg2 = Text(f"Visitando {v}", font=FONT_MONO, font_size=22)
             leg2.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, leg2))
             self.wait(0.12)
@@ -72,7 +73,7 @@ class ListaCircularInsercao(Scene):
             self.play(FadeOut(destaque), run_time=0.18)
 
         if pred_idx is None:
-            leg_nf = Text(f"{alvo} nao encontrado — inserindo após head", font="Consolas", font_size=22, color=YELLOW)
+            leg_nf = Text(f"{alvo} nao encontrado — inserindo após head", font=FONT_MONO, font_size=22, color=YELLOW)
             leg_nf.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, leg_nf))
             self.wait(0.5)
@@ -87,19 +88,19 @@ class ListaCircularInsercao(Scene):
 
         # Novo no
         novo_no = Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(UP * (R + 1.0))
-        novo_tx = Text(str(novo), font="Consolas").scale(0.5).move_to(novo_no.get_center())
+        novo_tx = Text(str(novo), font=FONT_MONO).scale(0.5).move_to(novo_no.get_center())
         novo_mark = VGroup(novo_no, novo_tx)
 
         # Indicador de insercao
         ins_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=GREEN, stroke_width=3).next_to(
             nos[pred_idx], UP, buff=0.05
         )
-        ins_label = Text("Inserir aqui", font="Consolas", font_size=16, color=GREEN).next_to(
+        ins_label = Text("Inserir aqui", font=FONT_MONO, font_size=16, color=GREEN).next_to(
             ins_arrow, UP, buff=0.12
         )
         self.play(FadeIn(ins_arrow), Write(ins_label))
 
-        leg3 = Text(f"Quebra {valores[pred_idx]} -> {valores[succ_idx]}", font="Consolas", font_size=22)
+        leg3 = Text(f"Quebra {valores[pred_idx]} -> {valores[succ_idx]}", font=FONT_MONO, font_size=22)
         leg3.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, leg3))
 
@@ -135,7 +136,7 @@ class ListaCircularInsercao(Scene):
         self.play(FadeOut(ins_arrow), FadeOut(ins_label))
 
         # Mensagem final
-        leg4 = Text("Lista circular após insercao", font="Consolas", font_size=24)
+        leg4 = Text("Lista circular após insercao", font=FONT_MONO, font_size=24)
         leg4.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, leg4))
         self.wait(1)

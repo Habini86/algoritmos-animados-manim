@@ -1,10 +1,11 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 class StackOperationsScene(Scene):
     def construct(self):
         # --- CONFIGURAÇÃO INICIAL ---
         # Título
-        title = Text("Operações em Pilha (Stack)", font_size=36, font="Consolas").to_edge(UP)
+        title = Text("Operações em Pilha (Stack)", font_size=36, font=FONT_MONO).to_edge(UP)
         self.play(Write(title))
         self.wait(1)
 
@@ -30,7 +31,7 @@ class StackOperationsScene(Scene):
         labels = VGroup()
         for i in range(self.max_size):
             y_pos = -self.box_height * (self.max_size - 1) / 2 + i * (self.box_height + self.spacing)
-            label = Text(f"[{i}]", font_size=20, font="Consolas", color=GRAY)
+            label = Text(f"[{i}]", font_size=20, font=FONT_MONO, color=GRAY)
             # Posiciona relativo à base (que já foi movida)
             label.next_to(self.stack_base, LEFT, buff=0.5).shift(UP * y_pos)
             labels.add(label)
@@ -38,7 +39,7 @@ class StackOperationsScene(Scene):
         self.stack_group.add(labels)
 
         # Indicador TOP
-        self.top_indicator = Text(" ← TOP ", font_size=24, color=YELLOW, font="Consolas")
+        self.top_indicator = Text(" ← TOP ", font_size=24, color=YELLOW, font=FONT_MONO)
         # Posição inicial do TOP (fundo da pilha)
         initial_top_y = -self.box_height * (self.max_size - 1) / 2
         self.top_indicator.next_to(self.stack_base, RIGHT, buff=0.5).shift(DOWN * self.box_height/2 + UP * initial_top_y)
@@ -82,7 +83,7 @@ class StackOperationsScene(Scene):
             "Compiladores, Navegadores."
         )
         final_mobj = Paragraph(
-            final_text, alignment="left", font="Consolas", font_size=24
+            final_text, alignment="left", font=FONT_MONO, font_size=24
         ).next_to(self.stack_base, RIGHT, buff=2)
 
         self.play(Write(final_mobj))
@@ -92,7 +93,7 @@ class StackOperationsScene(Scene):
 
     def explain(self, text):
         new_exp = Paragraph(
-            text, alignment="center", font_size=24, font="Consolas", color=WHITE
+            text, alignment="center", font_size=24, font=FONT_MONO, color=WHITE
         ).to_edge(DOWN, buff=1)
         
         if self.current_explanation:
@@ -124,7 +125,7 @@ class StackOperationsScene(Scene):
             height=self.box_height, width=self.box_width - 0.2,
             color=BLUE, fill_opacity=0.6
         )
-        text = Text(str(value), font_size=28, font="Consolas")
+        text = Text(str(value), font_size=28, font=FONT_MONO)
         text.move_to(rect.get_center())
         return VGroup(rect, text)
 

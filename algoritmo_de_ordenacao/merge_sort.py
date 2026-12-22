@@ -1,9 +1,11 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 
 class MergeSortScene(Scene):
     def construct(self):
         # 1. Configuração Inicial
-        array = [6, 3, 8, 5, 2, 7, 4, 1] 
+        array = get_int_list([6, 3, 8, 5, 2, 7, 4, 1]) 
         n = len(array)
         
         spacing = 0.9
@@ -12,13 +14,13 @@ class MergeSortScene(Scene):
         blocks = []
         for i, num in enumerate(array):
             square = Square(side_length=0.7).set_fill(BLUE, opacity=0.5)
-            number = Text(str(num), font="Consolas", font_size=28).move_to(square.get_center())
+            number = Text(str(num), font=FONT_MONO, font_size=28).move_to(square.get_center())
             group = VGroup(square, number).move_to(RIGHT * (start_x + i * spacing) + UP * 2.5)
             blocks.append(group)
         
         explanation = Paragraph(
             "Iniciando Merge Sort: Dividir para Conquistar",
-            alignment="center", font="Consolas", font_size=24
+            alignment="center", font=FONT_MONO, font_size=24
         ).to_edge(DOWN, buff=0.5)
         
         title = Text("Merge Sort", font_size=36, color=BLUE).to_edge(UP)
@@ -53,7 +55,7 @@ class MergeSortScene(Scene):
 
     def update_text(self, text_obj, new_content):
         new_text = Paragraph(
-            new_content, alignment="center", font="Consolas", font_size=22
+            new_content, alignment="center", font=FONT_MONO, font_size=22
         ).move_to(text_obj.get_center())
         self.play(Transform(text_obj, new_text), run_time=0.6)
 
@@ -71,7 +73,7 @@ class MergeSortScene(Scene):
         )
         
         body = Paragraph(
-            text_content, alignment="left", font="Consolas", font_size=22, line_spacing=0.8
+            text_content, alignment="left", font=FONT_MONO, font_size=22, line_spacing=0.8
         ).move_to(ORIGIN)
         
         self.play(Write(title), run_time=1)

@@ -1,9 +1,11 @@
 from manim import *
+from dsa_manim.params import get_int_list, get_int_param
+from dsa_manim.theme import FONT_MONO
 
 class PesquisaBinaria(Scene):
     def construct(self):
-        numeros = [1, 3, 5, 7, 9, 11, 13, 15]
-        alvo = 9
+        numeros = sorted(get_int_list([1, 3, 5, 7, 9, 11, 13, 15]))
+        alvo = get_int_param(9)
 
         # Quadrados e números
         caixas = VGroup(*[
@@ -11,19 +13,19 @@ class PesquisaBinaria(Scene):
             for i in range(len(numeros))
         ])
         textos = VGroup(*[
-            Text(str(n), font="Consolas").scale(0.6).move_to(caixas[i].get_center())
+            Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center())
             for i, n in enumerate(numeros)
         ])
         grupo = VGroup(caixas, textos).move_to(ORIGIN)
 
         # Índices
         indices = VGroup(*[
-            Text(str(i), font="Consolas").scale(0.4).next_to(caixas[i], DOWN, buff=0.2)
+            Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2)
             for i in range(len(numeros))
         ])
 
         # Legenda inferior
-        legenda = Text(f"Procurando o número {alvo}...", font="Consolas", font_size=28)
+        legenda = Text(f"Procurando o número {alvo}...", font=FONT_MONO, font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
         self.play(Create(caixas), Write(textos))
@@ -31,7 +33,7 @@ class PesquisaBinaria(Scene):
         self.play(Write(legenda))
         intro = Text(
             f"Busca binária: array ordenado, alvo = {alvo}",
-            font="Consolas", font_size=24
+            font=FONT_MONO, font_size=24
         )
         intro.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, intro))
@@ -78,9 +80,9 @@ class PesquisaBinaria(Scene):
                 seta_dir.shift(RIGHT * 0.12)
 
             # Legendas com posicionamento anti-sobreposição
-            txt_esq = Text("Esquerda", font="Consolas", font_size=20, color=BLUE)
-            txt_dir = Text("Direita", font="Consolas", font_size=20, color=RED)
-            txt_meio = Text("Meio", font="Consolas", font_size=20, color=YELLOW)
+            txt_esq = Text("Esquerda", font=FONT_MONO, font_size=20, color=BLUE)
+            txt_dir = Text("Direita", font=FONT_MONO, font_size=20, color=RED)
+            txt_meio = Text("Meio", font=FONT_MONO, font_size=20, color=YELLOW)
 
             # Posições base das legendas (acima das setas)
             txt_esq.next_to(seta_esq, UP, buff=0.12)
@@ -110,7 +112,7 @@ class PesquisaBinaria(Scene):
             self.wait(0.6)
             status = Text(
                 f"Passo {passo}/{total_passos}: intervalo [{esquerda}..{direita}], meio = {meio}",
-                font="Consolas", font_size=24
+                font=FONT_MONO, font_size=24
             )
             status.next_to(grupo, DOWN * 2.5)
             self.play(Transform(legenda, status))
@@ -121,7 +123,7 @@ class PesquisaBinaria(Scene):
 
             nova_legenda = Text(
                 f"Verificando posição {meio} → {numeros[meio]}",
-                font="Consolas", font_size=26
+                font=FONT_MONO, font_size=26
             )
             nova_legenda.next_to(grupo, DOWN * 2.5)
             self.play(Transform(legenda, nova_legenda))
@@ -129,8 +131,8 @@ class PesquisaBinaria(Scene):
 
             if numeros[meio] == alvo:
                 self.play(destaque.animate.set_fill(GREEN, opacity=0.7))
-                achou = Text(f"Encontrado na posição {meio}! ✅",
-                             font="Consolas", font_size=28, color=GREEN)
+                achou = Text(f"Encontrado na posição {meio}!",
+                             font=FONT_MONO, font_size=28, color=GREEN)
                 achou.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, achou))
                 self.wait(1.0)
@@ -148,8 +150,8 @@ class PesquisaBinaria(Scene):
             elif numeros[meio] < alvo:
                 self.play(destaque.animate.set_fill(RED, opacity=0.5))
                 direita_legenda = Text(
-                    "Número maior → procura na metade direita ➡️",
-                    font="Consolas", font_size=26, color=YELLOW
+                    "Número maior → procura na metade direita",
+                    font=FONT_MONO, font_size=26, color=YELLOW
                 )
                 direita_legenda.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, direita_legenda))
@@ -167,8 +169,8 @@ class PesquisaBinaria(Scene):
             else:
                 self.play(destaque.animate.set_fill(RED, opacity=0.5))
                 esquerda_legenda = Text(
-                    "Número menor → procura na metade esquerda ⬅️",
-                    font="Consolas", font_size=26, color=YELLOW
+                    "Número menor → procura na metade esquerda",
+                    font=FONT_MONO, font_size=26, color=YELLOW
                 )
                 esquerda_legenda.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, esquerda_legenda))
@@ -194,8 +196,8 @@ class PesquisaBinaria(Scene):
         # Se não encontrou, informa ao usuário
         if not encontrado:
             nao_encontrado = Text(
-                f"Número {alvo} não encontrado ❌",
-                font="Consolas", font_size=28, color=RED
+                f"Número {alvo} não encontrado",
+                font=FONT_MONO, font_size=28, color=RED
             )
             nao_encontrado.next_to(grupo, DOWN * 2.5)
             self.play(Transform(legenda, nao_encontrado))

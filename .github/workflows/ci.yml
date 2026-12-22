@@ -18,7 +18,7 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m compileall -q algoritmo_de_ordenacao arvores_binarias estruturas_de_dados grafos listas pesquisa tests
+        run: python -m compileall -q dsa_manim algoritmo_de_ordenacao arvores_binarias estruturas_de_dados grafos listas pesquisa tests
 
       - name: Install Ruff
         run: pip install ruff
@@ -35,7 +35,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
           cache: "pip"
           cache-dependency-path: requirements.txt
 
@@ -49,8 +49,8 @@ jobs:
             ffmpeg \
             fonts-dejavu-core
 
-      - name: Install Python dependencies
-        run: pip install -r requirements.txt pytest
+      - name: Install package and pytest
+        run: pip install -e . pytest
 
-      - name: Run pytest suite covering inventory, algorithms, 32 dry-run oracle tests, and 6 PNG smoke renders
+      - name: Run pytest suite covering inventory, algorithms, 32 dry-run oracle tests, 6 PNG smoke renders, and CLI checks
         run: pytest -v

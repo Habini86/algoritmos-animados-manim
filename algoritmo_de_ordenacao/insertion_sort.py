@@ -1,10 +1,12 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 
 class InsertionSortScene(Scene):
     def construct(self):
         # 1. Configuração Inicial
         # Usamos uma lista menor para caber bem na tela com explicações
-        array = [5, 2, 4, 6, 1, 3] 
+        array = get_int_list([5, 2, 4, 6, 1, 3]) 
         n = len(array)
         
         # Posições de referência (slots fixos na tela onde os blocos ficarão)
@@ -16,13 +18,13 @@ class InsertionSortScene(Scene):
         blocks = []
         for i, num in enumerate(array):
             square = Square(side_length=1).set_fill(BLUE, opacity=0.5)
-            number = Text(str(num), font="Consolas").move_to(square.get_center())
+            number = Text(str(num), font=FONT_MONO).move_to(square.get_center())
             block = VGroup(square, number).move_to(slot_positions[i])
             blocks.append(block)
         
         # Índices Fixos (Chão)
         indices = VGroup(*[
-            Text(f"[{i}]", font_size=18, color=GRAY, font="Consolas")
+            Text(f"[{i}]", font_size=18, color=GRAY, font=FONT_MONO)
             .next_to(slot_positions[i], DOWN, buff=0.7) # Buff maior para dar espaço
             for i in range(n)
         ])
@@ -30,7 +32,7 @@ class InsertionSortScene(Scene):
         # Texto de status
         status_text = Paragraph(
             "Iniciando Insertion Sort...",
-            alignment="center", font="Consolas", font_size=24
+            alignment="center", font=FONT_MONO, font_size=24
         ).to_edge(UP, buff=1)
 
         # Renderiza cena inicial
@@ -133,7 +135,7 @@ class InsertionSortScene(Scene):
         self.play(FadeOut(status_text))
         
         final_explanation = Paragraph(
-            final_text_str, alignment="center", font="Consolas", font_size=24
+            final_text_str, alignment="center", font=FONT_MONO, font_size=24
         ).to_edge(UP, buff=1.5)
         
         # Remove os objetos para focar no texto, ou deixa-os embaixo
@@ -152,7 +154,7 @@ class InsertionSortScene(Scene):
         # Criamos um novo objeto temporário para pegar o layout correto, 
         # mas aplicamos a transformação no objeto original
         new_text = Paragraph(
-            new_content, alignment="center", font="Consolas", font_size=20
+            new_content, alignment="center", font=FONT_MONO, font_size=20
         ).move_to(text_obj.get_center())
         
         self.play(Transform(text_obj, new_text), run_time=0.8)

@@ -22,61 +22,23 @@ from manim import (
 )
 from manim.animation.animation import prepare_animation
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-
-# Each entry stores category_dir, script_filename, and scene_class_name
-EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
-    # algoritmo_de_ordenacao: 5 scripts and 5 scenes
-    ("algoritmo_de_ordenacao", "bubble_sort.py", "BubbleSortScene"),
-    ("algoritmo_de_ordenacao", "insertion_sort.py", "InsertionSortScene"),
-    ("algoritmo_de_ordenacao", "merge_sort.py", "MergeSortScene"),
-    ("algoritmo_de_ordenacao", "quick_sort.py", "QuickSortScene"),
-    ("algoritmo_de_ordenacao", "selection_sort.py", "SelectionSortScene"),
-    # arvores_binarias: 6 scripts and 9 scenes
-    ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoLL"),
-    ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoRR"),
-    ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoLR"),
-    ("arvores_binarias", "avl_rotacoes.py", "AVLRotacaoRL"),
-    ("arvores_binarias", "binary_tree_traversals.py", "BinaryTreeTraversalsScene"),
-    ("arvores_binarias", "bst_busca.py", "BSTBusca"),
-    ("arvores_binarias", "bst_insercao_animada.py", "BSTInsercaoAnimada"),
-    ("arvores_binarias", "bst_remocao.py", "BSTRemocao"),
-    ("arvores_binarias", "rubro_negra.py", "ArvoreRubroNegra"),
-    # estruturas_de_dados: 3 scripts and 3 scenes
-    ("estruturas_de_dados", "heap_operations.py", "HeapDidaticaScene"),
-    ("estruturas_de_dados", "queue_operations.py", "QueueOperationsScene"),
-    ("estruturas_de_dados", "stack_operations.py", "StackOperationsScene"),
-    # grafos: 2 scripts and 4 scenes
-    ("grafos", "dijkstra_bellmanford.py", "GrafoDijkstra"),
-    ("grafos", "dijkstra_bellmanford.py", "GrafoBellmanFord"),
-    ("grafos", "grafos.py", "GrafoBFS"),
-    ("grafos", "grafos.py", "GrafoDFS"),
-    # listas: 9 scripts and 9 scenes
-    ("listas", "lista_atualizacao.py", "ListaAtualizacao"),
-    ("listas", "lista_circular_insercao.py", "ListaCircularInsercao"),
-    ("listas", "lista_circular_percurso.py", "ListaCircularPercurso"),
-    ("listas", "lista_circular_remocao.py", "ListaCircularRemocao"),
-    ("listas", "lista_circular_rotacao.py", "ListaCircularRotacao"),
-    ("listas", "lista_insercao.py", "ListaInsercao"),
-    ("listas", "lista_remocao.py", "ListaRemocao"),
-    ("listas", "lista_simples_percurso.py", "ListaSimplesPercurso"),
-    ("listas", "lista_simples_rotacao.py", "ListaSimplesRotacao"),
-    # pesquisa: 2 scripts and 2 scenes
-    ("pesquisa", "pesquisa_binaria.py", "PesquisaBinaria"),
-    ("pesquisa", "pesquisa_sequencial.py", "PesquisaSequencial"),
+from dsa_manim.catalog import (
+    EXPECTED_SCENES,
+    REPO_ROOT,
+    REPRESENTATIVE_RENDER_SCENES,
+    SCRIPT_CATEGORIES,
 )
 
-# One fast representative scene per module for Cairo/Pango PNG frame smoke tests.
-REPRESENTATIVE_RENDER_SCENES: tuple[tuple[str, str, str], ...] = (
-    ("pesquisa", "pesquisa_sequencial.py", "PesquisaSequencial"),
-    ("listas", "lista_atualizacao.py", "ListaAtualizacao"),
-    ("estruturas_de_dados", "stack_operations.py", "StackOperationsScene"),
-    ("algoritmo_de_ordenacao", "bubble_sort.py", "BubbleSortScene"),
-    ("arvores_binarias", "bst_busca.py", "BSTBusca"),
-    ("grafos", "dijkstra_bellmanford.py", "GrafoDijkstra"),
-)
-
-SCRIPT_CATEGORIES: tuple[str, ...] = tuple(sorted({category for category, _, _ in EXPECTED_SCENES}))
+__all__ = [
+    "EXPECTED_SCENES",
+    "REPO_ROOT",
+    "REPRESENTATIVE_RENDER_SCENES",
+    "SCRIPT_CATEGORIES",
+    "get_scene_class",
+    "load_script_module",
+    "run_scene_dry_run",
+    "scene_key",
+]
 
 _MODULE_CACHE: dict[tuple[str, str], ModuleType] = {}
 

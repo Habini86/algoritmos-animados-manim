@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.params import get_int_list, get_int_param
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -9,7 +11,7 @@ class Node:
         self.right = None
         self.radius = radius
         circle = Circle(radius=radius).set_stroke(WHITE, 2)
-        text = Text(str(value), font="Consolas").scale(0.55).move_to(circle.get_center())
+        text = Text(str(value), font=FONT_MONO).scale(0.55).move_to(circle.get_center())
         self.mobj = VGroup(circle, text)
         self.arrow_left = None
         self.arrow_right = None
@@ -147,7 +149,7 @@ def remove_bst(root, value):
         succ = succ.left
     # substitui valor
     cur.value = succ.value
-    cur.mobj[1].become(Text(str(cur.value), font="Consolas").scale(0.55).move_to(cur.mobj[0].get_center()))
+    cur.mobj[1].become(Text(str(cur.value), font=FONT_MONO).scale(0.55).move_to(cur.mobj[0].get_center()))
     # remove sucessor (que tem no máx 1 filho à direita)
     if succ_parent.left == succ:
         succ_parent.left = succ.right
@@ -158,8 +160,8 @@ def remove_bst(root, value):
 
 class BSTRemocao(Scene):
     def construct(self):
-        valores = [7, 3, 9, 1, 5, 8, 10, 0]
-        alvo = max(valores)  # remove o maior para percorrer todos
+        valores = get_int_list([7, 3, 9, 1, 5, 8, 10, 0])
+        alvo = get_int_param(max(valores))  # remove o maior para percorrer todos
 
         # constrói BST
         root = None
@@ -175,14 +177,14 @@ class BSTRemocao(Scene):
 
         arrows = rebuild_arrows(root)
 
-        legend = Text("BST — Remoção", font="Consolas", font_size=28).to_edge(DOWN)
+        legend = Text("BST — Remoção", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legend), run_time=1.0)
         self.play(*[FadeIn(n.mobj) for n in nodes], run_time=1.0)
         self.play(Create(arrows), run_time=0.8)
         self.wait(0.4)
 
         def step_text(msg, color=YELLOW, size=24):
-            return Text(msg, font="Consolas", font_size=size, color=color).to_edge(DOWN)
+            return Text(msg, font=FONT_MONO, font_size=size, color=color).to_edge(DOWN)
 
         active_arrow = None
 

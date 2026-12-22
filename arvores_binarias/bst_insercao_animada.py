@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -9,7 +11,7 @@ class Node:
         self.right = None
         self.radius = radius
         circle = Circle(radius=radius).set_stroke(WHITE, 2)
-        text = Text(str(value), font="Consolas").scale(0.55).move_to(circle.get_center())
+        text = Text(str(value), font=FONT_MONO).scale(0.55).move_to(circle.get_center())
         self.mobj = VGroup(circle, text)
         self.arrow_left = None
         self.arrow_right = None
@@ -64,9 +66,9 @@ def layout_positions(root, x_spacing=1.3, y_spacing=1.2, top_y=3.2):
 class BSTInsercaoAnimada(Scene):
     def construct(self):
         # Adicionei um valor extra (0) para criar mais um nível de profundidade
-        valores_para_inserir = [7, 3, 9, 1, 5, 8, 10, 0]
+        valores_para_inserir = get_int_list([7, 3, 9, 1, 5, 8, 10, 0])
 
-        legenda = Text("BST — Inserção", font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text("BST — Inserção", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=1.0)
         self.wait(0.5)
 
@@ -113,7 +115,7 @@ class BSTInsercaoAnimada(Scene):
             def step_text(msg):
                 return Text(
                     f"Passo {step_idx}/{total_steps}: {msg}",
-                    font="Consolas",
+                    font=FONT_MONO,
                     font_size=24,
                     color=YELLOW,
                 ).to_edge(DOWN)
@@ -179,7 +181,7 @@ class BSTInsercaoAnimada(Scene):
         self.play(
             Transform(
                 legenda,
-                Text("BST — Inserções finalizadas", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN),
+                Text("BST — Inserções finalizadas", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN),
             ),
             run_time=0.8,
         )

@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -21,7 +22,7 @@ class ListaCircularPercurso(Scene):
             *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
         )
 
         # Arestas direcionadas formando o ciclo
@@ -36,13 +37,13 @@ class ListaCircularPercurso(Scene):
         head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(
             nos[0], UP, buff=0.05
         )
-        head_label = Text("head", font="Consolas", font_size=16, color=YELLOW).next_to(
+        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(
             head_arrow, UP, buff=0.12
         )
 
         # Legenda
         base_group = VGroup(nos, textos, arestas)
-        legenda = Text("Percurso circular na lista", font="Consolas", font_size=24)
+        legenda = Text("Percurso circular na lista", font=FONT_MONO, font_size=24)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
         # Apresentação
@@ -62,9 +63,9 @@ class ListaCircularPercurso(Scene):
             i = k % n
             # Atualiza legenda
             if k == n:
-                leg = Text("Voltando ao início (wrap)", font="Consolas", font_size=22, color=YELLOW)
+                leg = Text("Voltando ao início (wrap)", font=FONT_MONO, font_size=22, color=YELLOW)
             else:
-                leg = Text(f"Visitando {valores[i]} (passo {k+1})", font="Consolas", font_size=22)
+                leg = Text(f"Visitando {valores[i]} (passo {k+1})", font=FONT_MONO, font_size=22)
             leg.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, leg))
 
@@ -76,7 +77,7 @@ class ListaCircularPercurso(Scene):
             self.play(FadeOut(destaque), run_time=0.18)
 
         # Conclusão
-        fim = Text("Percurso concluído", font="Consolas", font_size=24, color=GREEN)
+        fim = Text("Percurso concluído", font=FONT_MONO, font_size=24, color=GREEN)
         fim.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, fim))
         self.wait(0.6)

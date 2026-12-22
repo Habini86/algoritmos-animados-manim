@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO, FONT_SANS
 import math
 
 # ==========================================
@@ -13,7 +14,7 @@ def createNode(data, radius=0.4):
     node_circle = Circle(radius=radius, color=WHITE, fill_opacity=0.3, stroke_width=2)
     node_circle.set_fill(BLUE, opacity=0.5)
     # Texto
-    node_data = Text(data, font_size=24, font="Consolas", color=WHITE, weight=BOLD)
+    node_data = Text(data, font_size=24, font=FONT_MONO, color=WHITE, weight=BOLD)
     # Fundo escuro atrás do texto para melhor leitura sobre linhas
     node_bg = Circle(radius=0.3, color=BLACK, fill_opacity=0.6, stroke_width=0)
     node.add(node_circle, node_bg, node_data)
@@ -25,7 +26,7 @@ def createRectangleNode(data, width=1.0, height=0.6):
     node = VGroup()
     node_rectangle = Rectangle(width=width, height=height, stroke_color=WHITE, stroke_width=2)
     node_rectangle.set_fill(BLUE, opacity=0.5)
-    node_data = Text(data, font_size=20, font="Consolas", color=WHITE, weight=BOLD)
+    node_data = Text(data, font_size=20, font=FONT_MONO, color=WHITE, weight=BOLD)
     node.add(node_rectangle, node_data)
     return node
 
@@ -44,7 +45,7 @@ class HeapDidaticaScene(Scene):
     def construct(self):
         self.wait(1)
         # Configuração de texto explicativo (Legenda)
-        self.caption = Text("", font_size=24, font="Arial", color=YELLOW).to_edge(DOWN, buff=0.5)
+        self.caption = Text("", font_size=24, font=FONT_SANS, color=YELLOW).to_edge(DOWN, buff=0.5)
         self.add(self.caption)
 
         # 1. Introdução
@@ -67,7 +68,7 @@ class HeapDidaticaScene(Scene):
 
     def update_caption(self, text, wait_time=2):
         """Atualiza o texto explicativo na parte inferior"""
-        new_caption = Text(text, font_size=24, font="Arial", color=YELLOW).to_edge(DOWN, buff=0.5)
+        new_caption = Text(text, font_size=24, font=FONT_SANS, color=YELLOW).to_edge(DOWN, buff=0.5)
         self.play(Transform(self.caption, new_caption), run_time=0.5)
         self.wait(wait_time)
 

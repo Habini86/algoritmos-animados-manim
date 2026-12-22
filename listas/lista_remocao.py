@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 
 class ListaRemocao(Scene):
@@ -12,17 +13,17 @@ class ListaRemocao(Scene):
             *[Square(side_length=1).set_stroke(WHITE).shift(RIGHT * i) for i in range(len(valores))]
         )
         textos = VGroup(
-            *[Text(str(n), font="Consolas").scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
+            *[Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
         )
         grupo = VGroup(caixas, textos).move_to(ORIGIN)
 
         # Índices
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
+            *[Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
         )
 
         # Legenda inferior
-        legenda = Text(f"Removendo posição {pos}", font="Consolas", font_size=28)
+        legenda = Text(f"Removendo posição {pos}", font=FONT_MONO, font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
         self.play(Create(caixas), Write(textos))
@@ -48,7 +49,7 @@ class ListaRemocao(Scene):
         seta = Arrow(ORIGIN, DOWN * 0.6, buff=0, color=YELLOW, stroke_width=4).next_to(
             alvo_caixa, UP, buff=0.05
         )
-        rot_seta = Text("Remover", font="Consolas", font_size=20, color=YELLOW).next_to(
+        rot_seta = Text("Remover", font=FONT_MONO, font_size=20, color=YELLOW).next_to(
             seta, UP, buff=0.12
         )
         self.play(FadeIn(seta), Write(rot_seta))
@@ -59,7 +60,7 @@ class ListaRemocao(Scene):
         self.play(FadeIn(destaque), run_time=0.4)
 
         # Mensagem de confirmação
-        leg2 = Text(f"Removendo valor {valores[pos]}", font="Consolas", font_size=28)
+        leg2 = Text(f"Removendo valor {valores[pos]}", font=FONT_MONO, font_size=28)
         leg2.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, leg2))
         self.wait(0.4)
@@ -91,7 +92,7 @@ class ListaRemocao(Scene):
             self.play(LaggedStart(*grupos_shift, lag_ratio=0.12, run_time=1.0))
 
         # Nova legenda
-        leg3 = Text("Lista após remoção", font="Consolas", font_size=28)
+        leg3 = Text("Lista após remoção", font=FONT_MONO, font_size=28)
         leg3.next_to(grupo, DOWN * 2.5)
         self.play(Transform(legenda, leg3))
 
@@ -100,7 +101,7 @@ class ListaRemocao(Scene):
         restantes = sorted(list(caixas.submobjects), key=lambda m: m.get_center()[0])
         novos_indices = VGroup(
             *[
-                Text(str(i), font="Consolas").scale(0.4).next_to(m, DOWN, buff=0.2)
+                Text(str(i), font=FONT_MONO).scale(0.4).next_to(m, DOWN, buff=0.2)
                 for i, m in enumerate(restantes)
             ]
         )

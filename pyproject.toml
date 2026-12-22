@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "algoritmos-animados-manim"
 version = "0.1.0"
@@ -10,8 +14,8 @@ authors = [
     { name = "Arthur Maciel de Oliveira" },
 ]
 dependencies = [
-    "manim>=0.18.0",
-    "numpy>=1.24.0",
+    "manim>=0.19.0,<1.0.0",
+    "numpy>=1.26.0,<3.0.0",
 ]
 
 [project.optional-dependencies]
@@ -20,9 +24,15 @@ dev = [
     "pytest>=8.0.0",
 ]
 
+[project.scripts]
+dsa-manim = "dsa_manim.cli:main"
+
 [project.urls]
 Repository = "https://github.com/Habini86/algoritmos-animados-manim"
 Issues = "https://github.com/Habini86/algoritmos-animados-manim/issues"
+
+[tool.setuptools.packages.find]
+include = ["dsa_manim*"]
 
 [tool.ruff]
 target-version = "py310"
@@ -35,5 +45,5 @@ select = ["E9", "F63", "F7", "F82"]
 testpaths = ["tests"]
 addopts = "-ra"
 markers = [
-    "render: tests that render PNG frames via Cairo/Pango",
+    "render: tests that render PNG frames via Cairo and Pango",
 ]

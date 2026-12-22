@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.params import get_int_list, get_int_param
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -9,7 +11,7 @@ class Node:
         self.right = None
         self.radius = radius
         circle = Circle(radius=radius).set_stroke(WHITE, 2)
-        text = Text(str(value), font="Consolas").scale(0.55).move_to(circle.get_center())
+        text = Text(str(value), font=FONT_MONO).scale(0.55).move_to(circle.get_center())
         self.mobj = VGroup(circle, text)
         self.arrow_left = None
         self.arrow_right = None
@@ -80,8 +82,8 @@ def layout_positions(root, x_spacing=1.3, y_spacing=1.2, top_y=3.2):
 
 class BSTBusca(Scene):
     def construct(self):
-        valores = [7, 3, 9, 1, 5, 8, 10, 0]
-        alvo = 8  # busca 8 para percorrer bem a árvore
+        valores = get_int_list([7, 3, 9, 1, 5, 8, 10, 0])
+        alvo = get_int_param(8)  # busca 8 para percorrer bem a árvore
 
         # constrói BST
         root = None
@@ -118,14 +120,14 @@ class BSTBusca(Scene):
                 arrows.add(arr)
                 n.arrow_right = arr
 
-        legend = Text("BST — Busca", font="Consolas", font_size=28).to_edge(DOWN)
+        legend = Text("BST — Busca", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legend), run_time=1.2)
         self.play(*[FadeIn(n.mobj) for n in nodes], run_time=1.2)
         self.play(Create(arrows), run_time=1.0)
         self.wait(0.6)
 
         def step_text(msg, color=YELLOW, size=24):
-            return Text(msg, font="Consolas", font_size=size, color=color).to_edge(DOWN)
+            return Text(msg, font=FONT_MONO, font_size=size, color=color).to_edge(DOWN)
 
         active_arrow = None
 

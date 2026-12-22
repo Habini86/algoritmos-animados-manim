@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -21,7 +22,7 @@ class ListaCircularRotacao(Scene):
             *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(elementos)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(elementos)]
         )
 
         # Arestas formando o ciclo (i -> i+1, último -> primeiro)
@@ -36,14 +37,14 @@ class ListaCircularRotacao(Scene):
         top_to = np.array([0, R + node_r + 0.05, 0])
         top_from = np.array([0, top_to[1] + 0.6, 0])
         head_arrow = Arrow(top_from, top_to, buff=0, color=YELLOW, stroke_width=3)
-        head_label = Text("head", font="Consolas", font_size=18, color=YELLOW).next_to(
+        head_label = Text("head", font=FONT_MONO, font_size=18, color=YELLOW).next_to(
             head_arrow, UP, buff=0.12
         )
 
         base_group = VGroup(nos, textos, arestas)
 
         # Legenda
-        legenda = Text("Rotacao da lista circular", font="Consolas", font_size=24)
+        legenda = Text("Rotacao da lista circular", font=FONT_MONO, font_size=24)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
         # Exibe a lista
@@ -58,7 +59,7 @@ class ListaCircularRotacao(Scene):
         for i in range(1, n + 1):
             novo_head = elementos[i % n]
             nova_legenda = Text(
-                f"Rotacao: novo head -> {novo_head}", font="Consolas", font_size=22, color=YELLOW
+                f"Rotacao: novo head -> {novo_head}", font=FONT_MONO, font_size=22, color=YELLOW
             )
             nova_legenda.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, nova_legenda))
@@ -80,7 +81,7 @@ class ListaCircularRotacao(Scene):
             self.play(Indicate(nos[i % n], color=YELLOW), run_time=0.4)
 
         # Finalizacao
-        fim = Text("Rotacao concluida", font="Consolas", font_size=24, color=GREEN)
+        fim = Text("Rotacao concluida", font=FONT_MONO, font_size=24, color=GREEN)
         fim.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, fim))
         self.wait(0.8)

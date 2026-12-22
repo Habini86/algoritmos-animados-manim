@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -22,7 +23,7 @@ class ListaCircularRemocao(Scene):
             *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
         )
 
         # Arestas formando um ciclo completo (i -> i+1, último -> primeiro)
@@ -37,13 +38,13 @@ class ListaCircularRemocao(Scene):
         head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(
             nos[0], UP, buff=0.05
         )
-        head_label = Text("head", font="Consolas", font_size=16, color=YELLOW).next_to(
+        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(
             head_arrow, UP, buff=0.12
         )
 
         # Legenda
         base_group = VGroup(nos, textos, arestas)
-        legenda = Text(f"Remover {alvo}", font="Consolas", font_size=24)
+        legenda = Text(f"Remover {alvo}", font=FONT_MONO, font_size=24)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
         # Apresentação
@@ -59,7 +60,7 @@ class ListaCircularRemocao(Scene):
             destaque = nos[i].copy().set_fill(YELLOW, opacity=0.35)
             self.play(FadeIn(destaque), run_time=0.22)
 
-            leg2 = Text(f"Visitando {v}", font="Consolas", font_size=22)
+            leg2 = Text(f"Visitando {v}", font=FONT_MONO, font_size=22)
             leg2.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, leg2))
             self.wait(0.12)
@@ -75,7 +76,7 @@ class ListaCircularRemocao(Scene):
 
         # Alvo não encontrado: informa e encerra
         if target_idx is None:
-            nf = Text(f"{alvo} não encontrado", font="Consolas", font_size=24, color=YELLOW)
+            nf = Text(f"{alvo} não encontrado", font=FONT_MONO, font_size=24, color=YELLOW)
             nf.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, nf))
             self.wait(0.8)
@@ -95,12 +96,12 @@ class ListaCircularRemocao(Scene):
         rm_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=RED, stroke_width=3).next_to(
             target_node, UP, buff=0.05
         )
-        rm_label = Text("Remover", font="Consolas", font_size=16, color=RED).next_to(
+        rm_label = Text("Remover", font=FONT_MONO, font_size=16, color=RED).next_to(
             rm_arrow, UP, buff=0.12
         )
         self.play(FadeIn(rm_arrow), Write(rm_label))
 
-        leg3 = Text(f"Removendo {alvo}", font="Consolas", font_size=22)
+        leg3 = Text(f"Removendo {alvo}", font=FONT_MONO, font_size=22)
         leg3.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, leg3))
 
@@ -140,7 +141,7 @@ class ListaCircularRemocao(Scene):
             )
 
         # Mensagem final
-        leg4 = Text("Lista circular após remoção", font="Consolas", font_size=24)
+        leg4 = Text("Lista circular após remoção", font=FONT_MONO, font_size=24)
         leg4.next_to(VGroup(nos, textos, arestas), DOWN, buff=0.6)
         self.play(Transform(legenda, leg4))
         self.wait(1)

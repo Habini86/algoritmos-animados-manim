@@ -1,9 +1,11 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 
 class QuickSortScene(Scene):
     def construct(self):
         # Lista a ser ordenada
-        array = [8, 3, 7, 4, 2, 6, 5, 1]
+        array = get_int_list([8, 3, 7, 4, 2, 6, 5, 1])
         n = len(array)
 
         # Cria os quadrados com os números (espaçamento ajustado)
@@ -12,13 +14,13 @@ class QuickSortScene(Scene):
             for i in range(n)
         ])
         numbers = VGroup(*[
-            Text(str(num), font="Consolas", font_size=24).move_to(squares[i].get_center())
+            Text(str(num), font=FONT_MONO, font_size=24).move_to(squares[i].get_center())
             for i, num in enumerate(array)
         ])
         
         # Adiciona índices embaixo dos quadrados (FIXOS)
         indices = VGroup(*[
-            Text(f"[{i}]", font_size=16, color=GRAY, font="Consolas")
+            Text(f"[{i}]", font_size=16, color=GRAY, font=FONT_MONO)
             .next_to(squares[i], DOWN, buff=0.15)
             for i in range(n)
         ])
@@ -39,7 +41,7 @@ class QuickSortScene(Scene):
             alignment="center",
             font_size=22,
             line_spacing=0.9,
-            font="Consolas"
+            font=FONT_MONO
         ).to_edge(DOWN, buff=0.8)
         self.add(self.explanation)
 
@@ -51,7 +53,7 @@ class QuickSortScene(Scene):
                 alignment="center",
                 font_size=22,
                 line_spacing=0.9,
-                font="Consolas"
+                font=FONT_MONO
             ).to_edge(DOWN, buff=0.8)
             self.play(Transform(self.explanation, new_exp), run_time=0.5)
 
@@ -239,7 +241,7 @@ class QuickSortScene(Scene):
             alignment="left",
             font_size=20,
             line_spacing=0.8,
-            font="Consolas"
+            font=FONT_MONO
         ).move_to(ORIGIN)
         
         self.play(Write(final_title), run_time=1)

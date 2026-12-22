@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.params import get_int_list, get_speed
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -16,7 +18,7 @@ class RBNode:
         self.radius = radius
 
         self.circle = Circle(radius=radius).set_stroke(WHITE, 2)
-        self.text = Text(str(value), font="Consolas").scale(0.50).move_to(self.circle)
+        self.text = Text(str(value), font=FONT_MONO).scale(0.50).move_to(self.circle)
         self.mobj = VGroup(self.circle, self.text)
         self.update_color()
 
@@ -200,10 +202,13 @@ class ArvoreRubroNegra(Scene):
     SPEED = 1.6  # deixa a animação mais lenta para acompanhar
 
     def construct(self):
-        def rt(t):
-            return t * self.SPEED
+        valores = get_int_list(list(self.VALORES))
+        speed = get_speed(self.SPEED)
 
-        legenda = Text("Arvore Rubro-Negra: insercao", font="Consolas", font_size=28).to_edge(DOWN)
+        def rt(t):
+            return t * speed
+
+        legenda = Text("Arvore Rubro-Negra: insercao", font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=rt(0.6))
 
         root = None
@@ -258,7 +263,7 @@ class ArvoreRubroNegra(Scene):
             self.play(FadeIn(glow), run_time=t)
             self.play(FadeOut(glow), run_time=t)
 
-        for idx, v in enumerate(self.VALORES, start=1):
+        for idx, v in enumerate(valores, start=1):
             novo = RBNode(v)
             nodes.append(novo)
             novo.mobj.move_to([0, 3.6, 0])
@@ -266,7 +271,7 @@ class ArvoreRubroNegra(Scene):
             flash(novo, t=rt(0.12))
 
             legenda_step = Text(
-                f"Inserindo {v} ({idx}/{len(self.VALORES)})", font="Consolas", font_size=24
+                f"Inserindo {v} ({idx}/{len(valores)})", font=FONT_MONO, font_size=24
             ).to_edge(DOWN)
             self.play(Transform(legenda, legenda_step), run_time=rt(0.45))
 
@@ -276,15 +281,15 @@ class ArvoreRubroNegra(Scene):
 
             # Explica as mudanças de cor/regras aplicadas nesta inserção
             for msg in passos:
-                explic = Text(msg, font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                explic = Text(msg, font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 self.play(Transform(legenda, explic), run_time=rt(0.6))
                 self.wait(rt(0.15))
 
-            done_text = Text(f"No {v} posicionado", font="Consolas", font_size=24, color=GREEN).to_edge(DOWN)
+            done_text = Text(f"No {v} posicionado", font=FONT_MONO, font_size=24, color=GREEN).to_edge(DOWN)
             self.play(Transform(legenda, done_text), run_time=rt(0.45))
             self.wait(rt(0.25))
 
-        final_text = Text("Rubro-Negra pronta", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+        final_text = Text("Rubro-Negra pronta", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, final_text), run_time=rt(0.55))
         self.wait(rt(1.0))
 

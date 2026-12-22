@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 # -----------------------------
@@ -15,7 +16,7 @@ class AVLNode:
         self.circle = Circle(radius=radius).set_stroke(WHITE, 2).set_fill(GRAY, opacity=1)
 
         # Texto com contorno para legibilidade
-        self.text = Text(str(value), font="Consolas").scale(0.50)
+        self.text = Text(str(value), font=FONT_MONO).scale(0.50)
         self.text.set_color(WHITE)
         self.text.set_stroke(BLACK, width=6, background=True)
         self.text.move_to(self.circle)
@@ -148,7 +149,7 @@ class _AVLBase(Scene):
     SPEED = 1.8
 
     def construct(self):
-        legenda = Text(self.TITULO, font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text(self.TITULO, font=FONT_MONO, font_size=28).to_edge(DOWN)
 
         def rt(t): return t * self.SPEED
         def wt(t): return t * self.SPEED
@@ -274,21 +275,21 @@ class _AVLBase(Scene):
             elif b < -1:
                 regra = "BF < -1 → está pesado à DIREITA  → precisamos girar para a ESQUERDA"
             else:
-                regra = "BF entre -1 e 1 → está equilibrado ✅"
+                regra = "BF entre -1 e 1 → está equilibrado"
 
             line = VGroup(
-                Text(f"BF({node.value}) =", font="Consolas", font_size=22, color=WHITE),
-                Text(f"h(esq)={lh}", font="Consolas", font_size=22, color=BLUE),
-                Text("-", font="Consolas", font_size=22, color=WHITE),
-                Text(f"h(dir)={rh}", font="Consolas", font_size=22, color=ORANGE),
-                Text("=", font="Consolas", font_size=22, color=WHITE),
-                Text(str(b), font="Consolas", font_size=22, color=YELLOW),
+                Text(f"BF({node.value}) =", font=FONT_MONO, font_size=22, color=WHITE),
+                Text(f"h(esq)={lh}", font=FONT_MONO, font_size=22, color=BLUE),
+                Text("-", font=FONT_MONO, font_size=22, color=WHITE),
+                Text(f"h(dir)={rh}", font=FONT_MONO, font_size=22, color=ORANGE),
+                Text("=", font=FONT_MONO, font_size=22, color=WHITE),
+                Text(str(b), font=FONT_MONO, font_size=22, color=YELLOW),
             ).arrange(RIGHT, buff=0.06)
 
-            line2 = Text(regra, font="Consolas", font_size=22, color=GREEN)
+            line2 = Text(regra, font=FONT_MONO, font_size=22, color=GREEN)
 
             if rotation_msg:
-                line3 = Text(rotation_msg, font="Consolas", font_size=22, color=YELLOW)
+                line3 = Text(rotation_msg, font=FONT_MONO, font_size=22, color=YELLOW)
                 grp = VGroup(line, line2, line3).arrange(DOWN, aligned_edge=LEFT, buff=0.10)
             else:
                 grp = VGroup(line, line2).arrange(DOWN, aligned_edge=LEFT, buff=0.10)
@@ -307,11 +308,11 @@ class _AVLBase(Scene):
             else:
                 regra = "Como -1 ≤ BF ≤ 1 → está OK"
 
-            title = Text(f"Verificando BF no nó {node.value}", font="Consolas", font_size=22, color=WHITE)
-            line1 = Text(f"h(esq) = {lh}", font="Consolas", font_size=20, color=BLUE)
-            line2 = Text(f"h(dir) = {rh}", font="Consolas", font_size=20, color=ORANGE)
-            line3 = Text(f"BF = {lh} - {rh} = {b}", font="Consolas", font_size=20, color=YELLOW)
-            line4 = Text(regra, font="Consolas", font_size=20, color=GREEN)
+            title = Text(f"Verificando BF no nó {node.value}", font=FONT_MONO, font_size=22, color=WHITE)
+            line1 = Text(f"h(esq) = {lh}", font=FONT_MONO, font_size=20, color=BLUE)
+            line2 = Text(f"h(dir) = {rh}", font=FONT_MONO, font_size=20, color=ORANGE)
+            line3 = Text(f"BF = {lh} - {rh} = {b}", font=FONT_MONO, font_size=20, color=YELLOW)
+            line4 = Text(regra, font=FONT_MONO, font_size=20, color=GREEN)
 
             panel = VGroup(title, line1, line2, line3, line4).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
             panel.next_to(node.mobj, RIGHT + UP, buff=1.1)
@@ -332,7 +333,7 @@ class _AVLBase(Scene):
                     start = base + UP * 0.4
 
                 arr = Arrow(start, target, buff=0, stroke_width=4, color=color, max_tip_length_to_length_ratio=0.18)
-                label = Text(f"{val}", font="Consolas", font_size=18, color=color)
+                label = Text(f"{val}", font=FONT_MONO, font_size=18, color=color)
                 label.next_to(arr, UP, buff=0.1)
                 return VGroup(arr, label)
 
@@ -370,7 +371,7 @@ class _AVLBase(Scene):
 
             self.play(Transform(
                 legenda,
-                Text(f"Agora vamos arrumar a árvore (caso {tag})", font="Consolas", font_size=26, color=YELLOW).to_edge(DOWN)
+                Text(f"Agora vamos arrumar a árvore (caso {tag})", font=FONT_MONO, font_size=26, color=YELLOW).to_edge(DOWN)
             ), run_time=rt(0.45))
             self.wait(wt(0.2))
 
@@ -382,7 +383,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("1) Esse nó ficou mais alto do lado esquerdo", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("1) Esse nó ficou mais alto do lado esquerdo", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 set_node_style(node_problem, fill_color=RED, opacity=1.0)
@@ -394,7 +395,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("2) Vamos destacar o caminho do problema", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("2) Vamos destacar o caminho do problema", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 path = [node_problem]
@@ -408,7 +409,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("3) Ação: girar para a DIREITA para equilibrar", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("3) Ação: girar para a DIREITA para equilibrar", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 root = rotate_right(root)
@@ -421,7 +422,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("Pronto, a árvore voltou a ficar equilibrada", font="Consolas", font_size=24, color=GREEN).to_edge(DOWN)
+                    Text("Pronto, a árvore voltou a ficar equilibrada", font=FONT_MONO, font_size=24, color=GREEN).to_edge(DOWN)
                 ), run_time=rt(0.55))
                 self.wait(wt(0.35))
 
@@ -433,7 +434,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("1) Esse nó ficou mais alto do lado direito", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("1) Esse nó ficou mais alto do lado direito", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 set_node_style(node_problem, fill_color=RED, opacity=1.0)
@@ -445,7 +446,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("2) Vamos destacar o caminho do problema", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("2) Vamos destacar o caminho do problema", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 path = [node_problem]
@@ -459,7 +460,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("3) Ação: girar para a ESQUERDA para equilibrar", font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)
+                    Text("3) Ação: girar para a ESQUERDA para equilibrar", font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 root = rotate_left(root)
@@ -472,7 +473,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("Pronto, a árvore voltou a ficar equilibrada", font="Consolas", font_size=24, color=GREEN).to_edge(DOWN)
+                    Text("Pronto, a árvore voltou a ficar equilibrada", font=FONT_MONO, font_size=24, color=GREEN).to_edge(DOWN)
                 ), run_time=rt(0.55))
                 self.wait(wt(0.35))
 
@@ -484,7 +485,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("1) Pesado à esquerda --> a rotação é para a direita (LR)", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("1) Pesado à esquerda --> a rotação é para a direita (LR)", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 set_node_style(node_problem, fill_color=RED, opacity=1.0)
@@ -505,7 +506,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("2) Primeiro giro: girar para a ESQUERDA no filho esquerdo", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("2) Primeiro giro: girar para a ESQUERDA no filho esquerdo", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 node_problem.left = rotate_left(node_problem.left)
@@ -519,7 +520,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("3) Segundo giro: girar para a DIREITA para equilibrar tudo", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("3) Segundo giro: girar para a DIREITA para equilibrar tudo", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 root = rotate_right(node_problem)
@@ -532,7 +533,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("Pronto, a árvore voltou a ficar equilibrada", font="Consolas", font_size=24, color=GREEN).to_edge(DOWN)
+                    Text("Pronto, a árvore voltou a ficar equilibrada", font=FONT_MONO, font_size=24, color=GREEN).to_edge(DOWN)
                 ), run_time=rt(0.55))
                 self.wait(wt(0.35))
 
@@ -544,7 +545,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("1) Pesado à direita --> a rotação é para a esquerda", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("1) Pesado à direita --> a rotação é para a esquerda", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 set_node_style(node_problem, fill_color=RED, opacity=1.0)
@@ -565,7 +566,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("2) Primeiro giro: girar para a DIREITA no filho direito", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("2) Primeiro giro: girar para a DIREITA no filho direito", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 node_problem.right = rotate_right(node_problem.right)
@@ -579,7 +580,7 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("3) Segundo giro: girar para a ESQUERDA para equilibrar tudo", font="Consolas", font_size=22, color=YELLOW).to_edge(DOWN)
+                    Text("3) Segundo giro: girar para a ESQUERDA para equilibrar tudo", font=FONT_MONO, font_size=22, color=YELLOW).to_edge(DOWN)
                 ), run_time=rt(0.55))
 
                 root = rotate_left(node_problem)
@@ -592,14 +593,14 @@ class _AVLBase(Scene):
 
                 self.play(Transform(
                     legenda,
-                    Text("Pronto, a árvore voltou a ficar equilibrada", font="Consolas", font_size=24, color=GREEN).to_edge(DOWN)
+                    Text("Pronto, a árvore voltou a ficar equilibrada", font=FONT_MONO, font_size=24, color=GREEN).to_edge(DOWN)
                 ), run_time=rt(0.55))
                 self.wait(wt(0.35))
 
             hide_bf()
             self.play(Transform(
                 legenda,
-                Text(f"Caso {tag} finalizado", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+                Text(f"Caso {tag} finalizado", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
             ), run_time=rt(0.45))
             self.wait(wt(0.35))
 
@@ -617,7 +618,7 @@ class _AVLBase(Scene):
             else:
                 self.play(Transform(
                     legenda,
-                    Text(f"Colocando {v} na árvore...", font="Consolas", font_size=26).to_edge(DOWN)
+                    Text(f"Colocando {v} na árvore...", font=FONT_MONO, font_size=26).to_edge(DOWN)
                 ), run_time=rt(0.35))
                 root = bst_insert(root, nnode)
 
@@ -627,7 +628,7 @@ class _AVLBase(Scene):
 
             self.play(Transform(
                 legenda,
-                Text(f"{v} entrou ✅", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+                Text(f"{v} entrou", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
             ), run_time=rt(0.35))
             self.wait(wt(0.25))
 
@@ -635,7 +636,7 @@ class _AVLBase(Scene):
 
         self.play(Transform(
             legenda,
-            Text("Fim ✅", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+            Text("Fim", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         ), run_time=rt(0.4))
         self.wait(wt(1.2))
 

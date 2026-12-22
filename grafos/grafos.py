@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 from collections import deque
 
 
@@ -139,7 +140,7 @@ class _BaseGrafo(Scene):
     COR_ARESTA = BLUE_B
 
     def setup_graph(self):
-        label_dict = {v: Text(v, font="Consolas", font_size=26, color=WHITE).set_stroke(BLACK, 6, background=True) for v in VERTICES}
+        label_dict = {v: Text(v, font=FONT_MONO, font_size=26, color=WHITE).set_stroke(BLACK, 6, background=True) for v in VERTICES}
 
         g = Graph(
             VERTICES,
@@ -177,7 +178,7 @@ class GrafoBFS(_BaseGrafo):
     COR_ARESTA = BLUE_B
 
     def construct(self):
-        legenda = Text(self.TITULO, font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text(self.TITULO, font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g = self.setup_graph()
@@ -191,11 +192,11 @@ class GrafoBFS(_BaseGrafo):
         visited_panel = VGroup()
 
         def build_queue_panel(state):
-            title = Text("Fila", font="Consolas", font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text("Fila", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             for val in state:
                 rect = RoundedRectangle(corner_radius=0.08, width=0.55, height=0.55, fill_opacity=0.9, fill_color=GRAY, stroke_color=WHITE, stroke_width=2)
-                txt = Text(val, font="Consolas", font_size=22, color=BLACK).set_stroke(WHITE, 2, background=True)
+                txt = Text(val, font=FONT_MONO, font_size=22, color=BLACK).set_stroke(WHITE, 2, background=True)
                 txt.move_to(rect.get_center())
                 box = VGroup(rect, txt)
                 boxes.add(box)
@@ -215,11 +216,11 @@ class GrafoBFS(_BaseGrafo):
                 self.play(Transform(queue_panel, new_panel), run_time=self.rt(0.4))
 
         def build_visited_panel(order):
-            title = Text("Visitados", font="Consolas", font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text("Visitados", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             items = VGroup()
             for val in order:
                 dot = Circle(radius=0.12, fill_opacity=1, fill_color=GREEN, stroke_width=0)
-                txt = Text(val, font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)
+                txt = Text(val, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)
                 item = VGroup(dot, txt).arrange(RIGHT, buff=0.12)
                 items.add(item)
             if len(items) > 0:
@@ -242,7 +243,7 @@ class GrafoBFS(_BaseGrafo):
         for step in passos:
             msg = step["msg"]
             self.play(
-                Transform(legenda, Text(msg, font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)),
+                Transform(legenda, Text(msg, font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)),
                 run_time=self.rt(0.6),
             )
             update_queue_panel(step["queue"])
@@ -262,7 +263,7 @@ class GrafoBFS(_BaseGrafo):
                 self.play(g[v].animate.set_fill(self.COR_NO, opacity=0.6), run_time=self.rt(0.4))
             self.wait(self.rt(0.1))
 
-        fim = Text("BFS concluida", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text("BFS concluida", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(1.0))
         self.play(FadeOut(g), FadeOut(legenda), FadeOut(queue_panel), FadeOut(visited_panel), run_time=self.rt(0.8))
@@ -274,7 +275,7 @@ class GrafoDFS(_BaseGrafo):
     COR_ARESTA = YELLOW  # manter arestas percorridas em amarelo
 
     def construct(self):
-        legenda = Text(self.TITULO, font="Consolas", font_size=28).to_edge(DOWN)
+        legenda = Text(self.TITULO, font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g = self.setup_graph()
@@ -288,12 +289,12 @@ class GrafoDFS(_BaseGrafo):
         visited_panel = VGroup()
 
         def build_stack_panel(state):
-            title = Text("Pilha", font="Consolas", font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text("Pilha", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             # topo da pilha é o fim da lista; desenhamos de baixo para cima
             for val in state:
                 rect = RoundedRectangle(corner_radius=0.08, width=0.55, height=0.55, fill_opacity=0.9, fill_color=GRAY, stroke_color=WHITE, stroke_width=2)
-                txt = Text(val, font="Consolas", font_size=22, color=BLACK).set_stroke(WHITE, 2, background=True)
+                txt = Text(val, font=FONT_MONO, font_size=22, color=BLACK).set_stroke(WHITE, 2, background=True)
                 txt.move_to(rect.get_center())
                 box = VGroup(rect, txt)
                 boxes.add(box)
@@ -313,11 +314,11 @@ class GrafoDFS(_BaseGrafo):
                 self.play(Transform(stack_panel, new_panel), run_time=self.rt(0.4))
 
         def build_visited_panel(order):
-            title = Text("Visitados", font="Consolas", font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text("Visitados", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             items = VGroup()
             for val in order:
                 dot = Circle(radius=0.12, fill_opacity=1, fill_color=GREEN, stroke_width=0)
-                txt = Text(val, font="Consolas", font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)
+                txt = Text(val, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)
                 item = VGroup(dot, txt).arrange(RIGHT, buff=0.12)
                 items.add(item)
             if len(items) > 0:
@@ -340,7 +341,7 @@ class GrafoDFS(_BaseGrafo):
         for step in passos:
             msg = step["msg"]
             self.play(
-                Transform(legenda, Text(msg, font="Consolas", font_size=24, color=YELLOW).to_edge(DOWN)),
+                Transform(legenda, Text(msg, font=FONT_MONO, font_size=24, color=YELLOW).to_edge(DOWN)),
                 run_time=self.rt(0.6),
             )
             update_stack_panel(step["stack"])
@@ -367,7 +368,7 @@ class GrafoDFS(_BaseGrafo):
                 self.play(g[v].animate.set_fill(self.COR_NO, opacity=0.6), run_time=self.rt(0.4))
 
 
-        fim = Text("DFS concluida", font="Consolas", font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text("DFS concluida", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(1.0))
         self.play(FadeOut(g), FadeOut(legenda), FadeOut(stack_panel), FadeOut(visited_panel), run_time=self.rt(0.8))

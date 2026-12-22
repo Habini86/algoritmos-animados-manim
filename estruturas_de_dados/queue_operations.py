@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 
 class QueueOperationsScene(Scene):
     def construct(self):
@@ -58,7 +59,7 @@ class QueueOperationsScene(Scene):
         # Texto de explicação (Legenda)
         self.caption = Paragraph(
             "Fila: Estrutura FIFO (First In, First Out).\nInserções no fim, remoções no início.",
-            alignment="center", font="Consolas", font_size=22
+            alignment="center", font=FONT_MONO, font_size=22
         ).to_edge(DOWN, buff=0.5)
         self.play(Write(self.caption))
         self.wait(3)
@@ -85,7 +86,7 @@ class QueueOperationsScene(Scene):
 
     def update_caption(self, text):
         new_caption = Paragraph(
-            text, alignment="center", font="Consolas", font_size=22
+            text, alignment="center", font=FONT_MONO, font_size=22
         ).to_edge(DOWN, buff=0.5)
         self.play(Transform(self.caption, new_caption), run_time=0.5)
 
@@ -94,7 +95,7 @@ class QueueOperationsScene(Scene):
             width=self.box_width - 0.1, height=self.box_height - 0.1,
             color=BLUE, fill_opacity=0.8, stroke_color=WHITE
         )
-        text = Text(str(value), font="Consolas", font_size=24, color=WHITE)
+        text = Text(str(value), font=FONT_MONO, font_size=24, color=WHITE)
         return VGroup(rect, text)
 
     def animate_enqueue(self, value):
@@ -214,7 +215,7 @@ class QueueOperationsScene(Scene):
         )
         
         summary = Paragraph(
-            summary_text, alignment="left", font="Consolas", font_size=20
+            summary_text, alignment="left", font=FONT_MONO, font_size=20
         ).move_to(ORIGIN)
         
         self.play(FadeIn(summary))

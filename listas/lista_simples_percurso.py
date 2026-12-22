@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.theme import FONT_MONO
 import numpy as np
 
 
@@ -17,7 +18,7 @@ class ListaSimplesPercurso(Scene):
             *[Rectangle(width=node_w, height=node_h).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
         )
         textos = VGroup(
-            *[Text(str(v), font="Consolas").scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
+            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
         )
 
         def seta_linear(i, j, color=GRAY):
@@ -29,17 +30,17 @@ class ListaSimplesPercurso(Scene):
 
         # Índices
         indices = VGroup(
-            *[Text(str(i), font="Consolas").scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
+            *[Text(str(i), font=FONT_MONO).scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
         )
 
         base_group = VGroup(nos, textos, indices, arestas)
 
         # Head
         head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(nos[0], UP, buff=0.05)
-        head_label = Text("head", font="Consolas", font_size=16, color=YELLOW).next_to(head_arrow, UP, buff=0.12)
+        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(head_arrow, UP, buff=0.12)
 
         # Legenda
-        legenda = Text("Percurso (lista simples)", font="Consolas", font_size=24)
+        legenda = Text("Percurso (lista simples)", font=FONT_MONO, font_size=24)
         legenda.next_to(base_group, DOWN, buff=0.6)
 
         # Apresentação
@@ -55,7 +56,7 @@ class ListaSimplesPercurso(Scene):
 
         # Percurso head -> tail
         for i, v in enumerate(valores):
-            leg = Text(f"Visitando valor {v} (indice {i})", font="Consolas", font_size=22)
+            leg = Text(f"Visitando valor {v} (indice {i})", font=FONT_MONO, font_size=22)
             leg.next_to(base_group, DOWN, buff=0.6)
             self.play(Transform(legenda, leg))
             destaque = nos[i].copy().set_fill(YELLOW, opacity=0.35)
@@ -63,7 +64,7 @@ class ListaSimplesPercurso(Scene):
             self.play(cursor.animate.move_to(nos[i].get_top() + UP * 0.15), run_time=0.28)
             self.play(FadeOut(destaque), run_time=0.18)
 
-        fim = Text("Fim da lista", font="Consolas", font_size=22, color=YELLOW)
+        fim = Text("Fim da lista", font=FONT_MONO, font_size=22, color=YELLOW)
         fim.next_to(base_group, DOWN, buff=0.6)
         self.play(Transform(legenda, fim))
         self.wait(0.6)

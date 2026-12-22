@@ -1,9 +1,11 @@
 from manim import *
+from dsa_manim.params import get_int_list
+from dsa_manim.theme import FONT_MONO
 
 class BubbleSortScene(Scene):
     def construct(self):
         # Lista a ser ordenada
-        array = [8, 7, 3, 9, 4]
+        array = get_int_list([8, 7, 3, 9, 4])
         n = len(array)
 
         # Cria os quadrados com os números
@@ -12,13 +14,13 @@ class BubbleSortScene(Scene):
             for i in range(n)
         ])
         numbers = VGroup(*[
-            Text(str(num), font="Consolas").move_to(squares[i].get_center())
+            Text(str(num), font=FONT_MONO).move_to(squares[i].get_center())
             for i, num in enumerate(array)
         ])
         
         # Adiciona índices embaixo dos quadrados (FIXOS NA TELA)
         indices = VGroup(*[
-            Text(f"[{i}]", font_size=18, color=GRAY, font="Consolas")
+            Text(f"[{i}]", font_size=18, color=GRAY, font=FONT_MONO)
             .next_to(squares[i], DOWN, buff=0.2)
             for i in range(n)
         ])
@@ -64,7 +66,7 @@ class BubbleSortScene(Scene):
                     alignment="center",
                     font_size=24,
                     line_spacing=0.9,
-                    font="Consolas"
+                    font=FONT_MONO
                 ).next_to(movable_group, UP, buff=1.0)
                 
                 self.add(explanation)
@@ -110,7 +112,7 @@ class BubbleSortScene(Scene):
         # Texto Final
         final_text = Text(
             "Array Ordenado!",
-            font="Consolas", 
+            font=FONT_MONO, 
             font_size=32,
             color=GREEN
         ).next_to(movable_group, UP, buff=1)
@@ -132,8 +134,8 @@ class BubbleSortScene(Scene):
             alignment="center",
             font_size=22,
             line_spacing=0.9,
-            font="Consolas"
-        ).set_max_width(11)
+            font=FONT_MONO
+        ).set(max_width=11)
         final_explanation.move_to(ORIGIN + UP * 0.5)
         
         # Remove array antes da explicação
