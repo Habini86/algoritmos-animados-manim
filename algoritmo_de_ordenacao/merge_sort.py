@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.caption import build_paragraph_caption
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -54,8 +55,8 @@ class MergeSortScene(Scene):
         self.show_final_explanation()
 
     def update_text(self, text_obj, new_content):
-        new_text = Paragraph(
-            new_content, alignment="center", font=FONT_MONO, font_size=22
+        new_text = build_paragraph_caption(
+            new_content, font_size=22
         ).move_to(text_obj.get_center())
         self.play(Transform(text_obj, new_text), run_time=0.6)
 

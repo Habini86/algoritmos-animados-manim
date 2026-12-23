@@ -1,27 +1,23 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array, build_pointer_indicator
 from dsa_manim.theme import FONT_MONO
 
 
 class ListaInsercao(Scene):
     def construct(self):
-        # Lista base e dados de inserção (0-based)
+        # Lista base e dados de inserção 0-based
         valores = [1, 3, 5, 7, 9]
         novo = 6
         pos = 3
 
-        # Caixas e números
-        caixas = VGroup(
-            *[Square(side_length=1).set_stroke(WHITE).shift(RIGHT * i) for i in range(len(valores))]
+        caixas, textos, indices = build_box_array(
+            valores,
+            side_length=1.0,
+            spacing=1.0,
+            text_scale=0.6,
+            index_scale=0.4,
         )
-        textos = VGroup(
-            *[Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
-        )
-        grupo = VGroup(caixas, textos).move_to(ORIGIN)
-
-        # Índices
-        indices = VGroup(
-            *[Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
-        )
+        grupo = VGroup(caixas, textos)
 
         # Legenda inferior
         legenda = Text(f"Inserindo {novo} na posição {pos}", font=FONT_MONO, font_size=28)
@@ -47,12 +43,13 @@ class ListaInsercao(Scene):
         # Define ponto/caixa de referência da inserção
         alvo_anchor = caixas[min(pos, len(valores) - 1)]
 
-        # Seta e rótulo da posição de inserção (seta menor)
-        seta = Arrow(ORIGIN, DOWN * 0.6, buff=0, color=YELLOW, stroke_width=4).next_to(
-            alvo_anchor, UP, buff=0.05
-        )
-        rot_seta = Text("Posição de inserção", font=FONT_MONO, font_size=20, color=YELLOW).next_to(
-            seta, UP, buff=0.12
+        # Seta e rótulo da posição de inserção
+        seta, rot_seta = build_pointer_indicator(
+            alvo_anchor,
+            label_text="Posição de inserção",
+            arrow_length=0.6,
+            stroke_width=4,
+            font_size=20,
         )
         self.play(FadeIn(seta), Write(rot_seta))
         passo1 = Text("Abrir espaço deslocando elementos à direita", font=FONT_MONO, font_size=22)

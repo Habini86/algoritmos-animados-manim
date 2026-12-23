@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.caption import build_paragraph_caption
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -151,10 +152,8 @@ class InsertionSortScene(Scene):
 
     def update_text(self, text_obj, new_content):
         """Função auxiliar para trocar texto suavemente"""
-        # Criamos um novo objeto temporário para pegar o layout correto, 
-        # mas aplicamos a transformação no objeto original
-        new_text = Paragraph(
-            new_content, alignment="center", font=FONT_MONO, font_size=20
+        new_text = build_paragraph_caption(
+            new_content, font_size=20
         ).move_to(text_obj.get_center())
         
         self.play(Transform(text_obj, new_text), run_time=0.8)

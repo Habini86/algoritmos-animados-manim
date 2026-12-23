@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.layouts.tree import depth_map, inorder_positions, layout_positions
 from dsa_manim.params import get_int_list, get_speed
 from dsa_manim.theme import FONT_MONO
 import numpy as np
@@ -27,50 +28,7 @@ class RBNode:
         self.circle.set_fill(fill_color, opacity=0.85)
 
 
-def inorder_positions(root):
-    order = []
 
-    def dfs(n):
-        if not n:
-            return
-        dfs(n.left)
-        order.append(n)
-        dfs(n.right)
-
-    dfs(root)
-    return {node: i for i, node in enumerate(order)}
-
-
-def depth_map(root):
-    depths = {}
-
-    def dfs(n, depth):
-        if not n:
-            return
-        depths[n] = depth
-        dfs(n.left, depth + 1)
-        dfs(n.right, depth + 1)
-
-    dfs(root, 0)
-    return depths
-
-
-def layout_positions(root, x_spacing=1.6, y_spacing=1.2, top_y=3.0):
-    if not root:
-        return {}
-
-    x_idx = inorder_positions(root)
-    depths = depth_map(root)
-
-    xs = [x_idx[n] for n in x_idx]
-    center = sum(xs) / len(xs)
-
-    pos = {}
-    for n in x_idx:
-        x = (x_idx[n] - center) * x_spacing
-        y = top_y - depths[n] * y_spacing
-        pos[n] = np.array([x, y, 0])
-    return pos
 
 
 def rotate_left(root, x):
@@ -245,7 +203,7 @@ class ArvoreRubroNegra(Scene):
                 self.add(arrows)
 
         def relayout(run_time=0.7):
-            pos = layout_positions(root)
+            pos = layout_positions(root, x_spacing=1.6, y_spacing=1.2, top_y=3.0)
             anims = []
             for n in nodes:
                 if n in pos:

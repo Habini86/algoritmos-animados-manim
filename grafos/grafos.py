@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.base import BaseAlgorithmScene
 from dsa_manim.theme import FONT_MONO
 from collections import deque
 
@@ -133,7 +134,7 @@ LAYOUT = {
 }
 
 
-class _BaseGrafo(Scene):
+class _BaseGrafo(BaseAlgorithmScene):
     SPEED = 1.8  # animação mais lenta para acompanhar
     TITULO = "Grafo"
     COR_NO = BLUE_E
@@ -159,17 +160,11 @@ class _BaseGrafo(Scene):
         )
         return g
 
-    def edge_key(self, g, u, v):
-        return (u, v) if (u, v) in g.edges else (v, u)
-
     def reset_colors(self, g):
         for v in VERTICES:
             g[v].set_fill(GRAY, opacity=1.0)
         for e in EDGES:
             g.edges[self.edge_key(g, *e)].set_stroke(GRAY_A, width=3)
-
-    def rt(self, t):
-        return t * self.SPEED
 
 
 class GrafoBFS(_BaseGrafo):

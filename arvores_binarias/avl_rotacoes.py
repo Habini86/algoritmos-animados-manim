@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.base import BaseAlgorithmScene
+from dsa_manim.layouts.tree import depth_map, inorder_positions, layout_positions
 from dsa_manim.theme import FONT_MONO
 import numpy as np
 
@@ -36,53 +38,7 @@ def bf(n):
     return h(n.left) - h(n.right) if n else 0
 
 
-# -----------------------------
-# Layout (estável) para árvore
-# -----------------------------
-def inorder_positions(root):
-    order = []
 
-    def dfs(n):
-        if not n:
-            return
-        dfs(n.left)
-        order.append(n)
-        dfs(n.right)
-
-    dfs(root)
-    return {node: i for i, node in enumerate(order)}
-
-
-def depth_map(root):
-    d = {}
-
-    def dfs(n, depth):
-        if not n:
-            return
-        d[n] = depth
-        dfs(n.left, depth + 1)
-        dfs(n.right, depth + 1)
-
-    dfs(root, 0)
-    return d
-
-
-def layout_positions(root, x_spacing=1.85, y_spacing=1.25, top_y=2.8):
-    if not root:
-        return {}
-
-    x_idx = inorder_positions(root)
-    depths = depth_map(root)
-
-    xs = [x_idx[n] for n in x_idx]
-    center = sum(xs) / len(xs)
-
-    pos = {}
-    for n in x_idx:
-        x = (x_idx[n] - center) * x_spacing
-        y = top_y - depths[n] * y_spacing
-        pos[n] = np.array([x, y, 0])
-    return pos
 
 
 # -----------------------------
@@ -141,7 +97,7 @@ def recompute_heights(n):
 # -----------------------------
 # Base de cena para rotação
 # -----------------------------
-class _AVLBase(Scene):
+class _AVLBase(BaseAlgorithmScene):
     VALORES = []
     ROTACAO = None
     TITULO = "AVL"
@@ -196,7 +152,7 @@ class _AVLBase(Scene):
         # Layout
         # -----------------------------
         def relayout(run_time=0.7):
-            pos = layout_positions(root)
+            pos = layout_positions(root, x_spacing=1.85, y_spacing=1.25, top_y=2.8)
             anims = []
             for obj in nodes.values():
                 if obj in pos:
@@ -205,7 +161,7 @@ class _AVLBase(Scene):
                 self.play(*anims, run_time=rt(run_time))
 
         def relayout_curved(run_time=0.7, arc_angle=PI / 2, direction="L"):
-            pos = layout_positions(root)
+            pos = layout_positions(root, x_spacing=1.85, y_spacing=1.25, top_y=2.8)
             anims = []
             for obj in nodes.values():
                 if obj not in pos:

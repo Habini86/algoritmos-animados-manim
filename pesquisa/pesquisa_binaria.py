@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array
 from dsa_manim.params import get_int_list, get_int_param
 from dsa_manim.theme import FONT_MONO
 
@@ -7,22 +8,14 @@ class PesquisaBinaria(Scene):
         numeros = sorted(get_int_list([1, 3, 5, 7, 9, 11, 13, 15]))
         alvo = get_int_param(9)
 
-        # Quadrados e números
-        caixas = VGroup(*[
-            Square(side_length=1).set_stroke(WHITE).shift(RIGHT * i)
-            for i in range(len(numeros))
-        ])
-        textos = VGroup(*[
-            Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center())
-            for i, n in enumerate(numeros)
-        ])
-        grupo = VGroup(caixas, textos).move_to(ORIGIN)
-
-        # Índices
-        indices = VGroup(*[
-            Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2)
-            for i in range(len(numeros))
-        ])
+        caixas, textos, indices = build_box_array(
+            numeros,
+            side_length=1.0,
+            spacing=1.0,
+            text_scale=0.6,
+            index_scale=0.4,
+        )
+        grupo = VGroup(caixas, textos)
 
         # Legenda inferior
         legenda = Text(f"Procurando o número {alvo}...", font=FONT_MONO, font_size=28)

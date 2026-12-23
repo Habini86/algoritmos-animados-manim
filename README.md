@@ -69,7 +69,7 @@ Engineering progress and planned improvements are tracked publicly in [GitHub Is
 
 - Completed: automated `pytest` test suite covering scene inventory, pure algorithm logic, a 32-scene dry-run baseline oracle, and 6 PNG smoke renders in GitHub Actions CI.
 - Completed: cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
-- Refactor duplicated tree layout, array, and caption helpers into a reusable shared Manim package.
+- Completed: modular `dsa_manim` package extracting `BaseAlgorithmScene`, shared binary tree layouts, array and list builders, caption helpers, and state panel components across tree, list, sorting, search, and graph scripts.
 - Add bilingual localization for English and Brazilian Portuguese on-screen scene captions.
 - Expand curriculum coverage with Kruskal and Prim MST, A\* Search, Hash Tables, and Dynamic Programming scenes.
 

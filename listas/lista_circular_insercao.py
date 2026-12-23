@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.array_view import build_circular_nodes, build_pointer_indicator, circle_node_arrow
 from dsa_manim.theme import FONT_MONO
 import numpy as np
 
@@ -13,35 +14,10 @@ class ListaCircularInsercao(Scene):
         # Layout circular compacto
         R = 2.1
         node_r = 0.35
-        angle0 = PI / 2
-
         n = len(valores)
-        angles = [angle0 - i * TAU / n for i in range(n)]
-        centers = [np.array([R * np.cos(a), R * np.sin(a), 0.0]) for a in angles]
-
-        # Nos e textos ao redor do circulo
-        nos = VGroup(
-            *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
-        )
-        textos = VGroup(
-            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
-        )
-
-        # Arestas formando um ciclo (i -> i+1, ultimo -> primeiro)
-        def seta_entre(i, j, color=GRAY):
-            a = nos[i].get_center()
-            b = nos[j].get_center()
-            return Arrow(a, b, buff=node_r, stroke_width=2.5, color=color)
-
-        arestas = VGroup(*[seta_entre(i, (i + 1) % n) for i in range(n)])
-
-        # Indicador de head
-        head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(
-            nos[0], UP, buff=0.05
-        )
-        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(
-            head_arrow, UP, buff=0.12
-        )
+        angles, centers, nos, textos = build_circular_nodes(valores, radius=R, node_radius=node_r)
+        arestas = VGroup(*[circle_node_arrow(nos, i, (i + 1) % n, node_radius=node_r) for i in range(n)])
+        head_arrow, head_label = build_pointer_indicator(nos[0], label_text="head")
 
         # Legenda
         legenda = Text(f"Inserir {novo} após {alvo}", font=FONT_MONO, font_size=24)
@@ -92,12 +68,7 @@ class ListaCircularInsercao(Scene):
         novo_mark = VGroup(novo_no, novo_tx)
 
         # Indicador de insercao
-        ins_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=GREEN, stroke_width=3).next_to(
-            nos[pred_idx], UP, buff=0.05
-        )
-        ins_label = Text("Inserir aqui", font=FONT_MONO, font_size=16, color=GREEN).next_to(
-            ins_arrow, UP, buff=0.12
-        )
+        ins_arrow, ins_label = build_pointer_indicator(nos[pred_idx], label_text="Inserir aqui", color=GREEN)
         self.play(FadeIn(ins_arrow), Write(ins_label))
 
         leg3 = Text(f"Quebra {valores[pred_idx]} -> {valores[succ_idx]}", font=FONT_MONO, font_size=22)

@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.array_view import build_circular_nodes, circle_node_arrow
 from dsa_manim.theme import FONT_MONO
 import numpy as np
 
@@ -11,27 +12,9 @@ class ListaCircularRotacao(Scene):
         # Layout circular
         R = 2.1
         node_r = 0.35
-        angle0 = PI / 2
         n = len(elementos)
-
-        angles = [angle0 - i * TAU / n for i in range(n)]
-        centers = [np.array([R * np.cos(a), R * np.sin(a), 0.0]) for a in angles]
-
-        # Nós (círculos) e textos
-        nos = VGroup(
-            *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
-        )
-        textos = VGroup(
-            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(elementos)]
-        )
-
-        # Arestas formando o ciclo (i -> i+1, último -> primeiro)
-        def seta_entre(i, j, color=GRAY):
-            a = nos[i].get_center()
-            b = nos[j].get_center()
-            return Arrow(a, b, buff=node_r, stroke_width=2.5, color=color)
-
-        arestas = VGroup(*[seta_entre(i, (i + 1) % n) for i in range(n)])
+        _, _, nos, textos = build_circular_nodes(elementos, radius=R, node_radius=node_r)
+        arestas = VGroup(*[circle_node_arrow(nos, i, (i + 1) % n, node_radius=node_r) for i in range(n)])
 
         # Head fixo no topo; a lista gira por baixo
         top_to = np.array([0, R + node_r + 0.05, 0])

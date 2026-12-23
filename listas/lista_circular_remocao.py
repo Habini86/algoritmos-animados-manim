@@ -1,46 +1,21 @@
 from manim import *
+from dsa_manim.components.array_view import build_circular_nodes, build_pointer_indicator, circle_node_arrow
 from dsa_manim.theme import FONT_MONO
-import numpy as np
 
 
 class ListaCircularRemocao(Scene):
     def construct(self):
-        # Lista circular remover 'alvo'
+        # Lista circular remover alvo
         valores = [1, 3, 5, 7]
         alvo = 5
 
-        # Layout circular compacto (mesmo estilo da inserção)
+        # Layout circular compacto no mesmo estilo da inserção
         R = 2.1
         node_r = 0.35
-        angle0 = PI / 2
-
         n = len(valores)
-        angles = [angle0 - i * TAU / n for i in range(n)]
-        centers = [np.array([R * np.cos(a), R * np.sin(a), 0.0]) for a in angles]
-
-        # Nós e textos distribuídos no círculo
-        nos = VGroup(
-            *[Circle(radius=node_r).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
-        )
-        textos = VGroup(
-            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
-        )
-
-        # Arestas formando um ciclo completo (i -> i+1, último -> primeiro)
-        def seta_entre(i, j, color=GRAY):
-            a = nos[i].get_center()
-            b = nos[j].get_center()
-            return Arrow(a, b, buff=node_r, stroke_width=2.5, color=color)
-
-        arestas = VGroup(*[seta_entre(i, (i + 1) % n) for i in range(n)])
-
-        # Ponteiro head
-        head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(
-            nos[0], UP, buff=0.05
-        )
-        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(
-            head_arrow, UP, buff=0.12
-        )
+        _, _, nos, textos = build_circular_nodes(valores, radius=R, node_radius=node_r)
+        arestas = VGroup(*[circle_node_arrow(nos, i, (i + 1) % n, node_radius=node_r) for i in range(n)])
+        head_arrow, head_label = build_pointer_indicator(nos[0], label_text="head")
 
         # Legenda
         base_group = VGroup(nos, textos, arestas)
@@ -93,12 +68,7 @@ class ListaCircularRemocao(Scene):
         target_text = textos[target_idx]
 
         # Indicador de remoção
-        rm_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=RED, stroke_width=3).next_to(
-            target_node, UP, buff=0.05
-        )
-        rm_label = Text("Remover", font=FONT_MONO, font_size=16, color=RED).next_to(
-            rm_arrow, UP, buff=0.12
-        )
+        rm_arrow, rm_label = build_pointer_indicator(target_node, label_text="Remover", color=RED)
         self.play(FadeIn(rm_arrow), Write(rm_label))
 
         leg3 = Text(f"Removendo {alvo}", font=FONT_MONO, font_size=22)

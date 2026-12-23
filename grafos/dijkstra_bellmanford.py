@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.base import BaseAlgorithmScene
+from dsa_manim.components.state_panel import build_distance_table
 from dsa_manim.theme import FONT_MONO
 import heapq
 
@@ -159,15 +161,12 @@ def bellman_ford(adj, edges, start):
     return steps
 
 
-class _BaseWeighted(Scene):
+class _BaseWeighted(BaseAlgorithmScene):
     SPEED = 1.6
     TITULO = "Grafo ponderado"
     COR_IMPROVE = GREEN
     COR_EDGE_DEFAULT = GRAY_A
     COR_NODE = "#2c82f8"
-
-    def rt(self, t):
-        return t * self.SPEED
 
     def setup_graph(self):
         edge_list = [(u, v) for u, v, _ in EDGES_W]
@@ -195,47 +194,8 @@ class _BaseWeighted(Scene):
             weight_labels.add(lbl)
         return g, weight_labels
 
-    def edge_key(self, g, u, v):
-        return (u, v) if (u, v) in g.edges else (v, u)
-
     def table_panel(self, dist, pred, visited, highlight=None):
-        highlight = highlight or set()
-        row_vertices = [Text("Vertice", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-        row_dist = [Text("Distancia", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-        row_pred = [Text("Predecessor", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-
-        for v in VERTICES:
-            visited_txt = "*" if v in visited else ""
-            color_v = RED if v in visited else WHITE
-            row_vertices.append(Text(f"{v}{visited_txt}", font=FONT_MONO, font_size=22, color=color_v).set_stroke(BLACK, 2, background=True))
-
-            val = dist[v]
-            txt_val = "inf" if val == float("inf") else str(val)
-            row_dist.append(Text(txt_val, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
-
-            pv = pred.get(v)
-            txt_p = "-" if pv is None else pv
-            row_pred.append(Text(txt_p, font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True))
-
-        data = [row_vertices, row_dist, row_pred]
-        table = MobjectTable(
-            data,
-            include_outer_lines=True,
-            h_buff=0.6,
-            v_buff=0.35,
-            line_config={"stroke_color": WHITE, "stroke_width": 2},
-        ).scale(0.9)
-        table.to_corner(DR).shift(UP * 0.6 + LEFT * 0.3)
-
-        highlights = VGroup()
-        for node in highlight:
-            if node in VERTICES:
-                idx = VERTICES.index(node) + 2  # +1 for table index starting at 1, +1 for label col
-                cell_dist = table.get_cell((2, idx))
-                cell_pred = table.get_cell((3, idx))
-                highlights.add(SurroundingRectangle(cell_dist, color=YELLOW, buff=0.05, stroke_width=4))
-                highlights.add(SurroundingRectangle(cell_pred, color=YELLOW, buff=0.05, stroke_width=4))
-        return table, highlights
+        return build_distance_table(VERTICES, dist, pred, visited, highlight=highlight, font=FONT_MONO)
 
 
 class GrafoDijkstra(_BaseWeighted):

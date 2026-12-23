@@ -1,83 +1,14 @@
 from manim import *
+from dsa_manim.layouts.tree import (
+    BSTNode as Node,
+    depth_map_with_max as depth_map,
+    inorder_positions,
+    insert_bst,
+    layout_positions,
+    tree_arrow,
+)
 from dsa_manim.params import get_int_list, get_int_param
 from dsa_manim.theme import FONT_MONO
-import numpy as np
-
-
-class Node:
-    def __init__(self, value, radius=0.35):
-        self.value = value
-        self.left = None
-        self.right = None
-        self.radius = radius
-        circle = Circle(radius=radius).set_stroke(WHITE, 2)
-        text = Text(str(value), font=FONT_MONO).scale(0.55).move_to(circle.get_center())
-        self.mobj = VGroup(circle, text)
-        self.arrow_left = None
-        self.arrow_right = None
-
-
-def insert_bst(root, value):
-    if root is None:
-        return Node(value)
-    cur = root
-    while True:
-        if value < cur.value:
-            if cur.left is None:
-                cur.left = Node(value)
-                return root
-            cur = cur.left
-        else:
-            if cur.right is None:
-                cur.right = Node(value)
-                return root
-            cur = cur.right
-
-
-def inorder_positions(root):
-    order = []
-
-    def dfs(n):
-        if not n:
-            return
-        dfs(n.left)
-        order.append(n)
-        dfs(n.right)
-
-    dfs(root)
-    return {node: i for i, node in enumerate(order)}
-
-
-def depth_map(root):
-    depths = {}
-    max_depth = 0
-
-    def dfs(n, depth):
-        nonlocal max_depth
-        if not n:
-            return
-        depths[n] = depth
-        max_depth = max(max_depth, depth)
-        dfs(n.left, depth + 1)
-        dfs(n.right, depth + 1)
-
-    dfs(root, 0)
-    return depths, max_depth
-
-
-def layout_positions(root, x_spacing=1.3, y_spacing=1.2, top_y=3.2):
-    if not root:
-        return {}
-    x_idx = inorder_positions(root)
-    depths, _ = depth_map(root)
-    xs = [x_idx[n] for n in x_idx]
-    center = sum(xs) / len(xs)
-    pos = {}
-    for n in x_idx:
-        x = (x_idx[n] - center) * x_spacing
-        y = top_y - depths[n] * y_spacing
-        pos[n] = np.array([x, y, 0])
-    return pos
 
 
 class BSTBusca(Scene):
@@ -101,22 +32,13 @@ class BSTBusca(Scene):
         # cria setas
         arrows = VGroup()
 
-        def arrow_between(a, b):
-            return Arrow(
-                start=a.mobj.get_center(),
-                end=b.mobj.get_center(),
-                buff=a.radius + 0.05,
-                stroke_width=2.5,
-                color=YELLOW,
-            )
-
         for n in pos:
             if n.left:
-                arr = arrow_between(n, n.left)
+                arr = tree_arrow(n, n.left)
                 arrows.add(arr)
                 n.arrow_left = arr
             if n.right:
-                arr = arrow_between(n, n.right)
+                arr = tree_arrow(n, n.right)
                 arrows.add(arr)
                 n.arrow_right = arr
 

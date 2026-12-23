@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array
+from dsa_manim.components.caption import build_paragraph_caption, replace_caption
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -7,20 +9,19 @@ class SelectionSortScene(Scene):
         array = get_int_list([8, 7, 3, 9, 4])
         n = len(array)
 
-        # Configuração inicial
-        squares = VGroup(*[
-            Square(side_length=1).set_fill(BLUE, opacity=0.5).move_to(RIGHT * i * 1.2)
-            for i in range(n)
-        ])
-        numbers = VGroup(*[
-            Text(str(num), font=FONT_MONO).move_to(squares[i].get_center())
-            for i, num in enumerate(array)
-        ])
-        indices = VGroup(*[
-            Text(f"[{i}]", font_size=18, color=GRAY, font=FONT_MONO).next_to(squares[i], DOWN, buff=0.2)
-            for i in range(n)
-        ])
-        
+        squares, numbers, indices = build_box_array(
+            array,
+            side_length=1.0,
+            spacing=1.2,
+            fill_color=BLUE,
+            fill_opacity=0.5,
+            stroke_color=None,
+            index_format="[{i}]",
+            index_font_size=18,
+            index_color=GRAY,
+            index_buff=0.2,
+            centered=False,
+        )
         group = VGroup(squares, numbers, indices).move_to(ORIGIN)
         self.play(FadeIn(group))
         self.wait(1)
@@ -118,12 +119,7 @@ class SelectionSortScene(Scene):
 
     # Helper function para evitar repetição de código de texto
     def update_text(self, old_text_obj, new_content, ref_obj):
-        if old_text_obj:
-            self.remove(old_text_obj) # Remove instantâneo é menos cansativo que FadeOut em loops rápidos
-        
-        new_text = Paragraph(
-            new_content, alignment="center", font_size=22, font=FONT_MONO
-        ).set(max_width=11).next_to(ref_obj, UP, buff=1.5) # Buff menor aproxima o texto
-        
-        self.add(new_text)
-        return new_text
+        new_text = build_paragraph_caption(
+            new_content, font_size=22, max_width=11
+        ).next_to(ref_obj, UP, buff=1.5)
+        return replace_caption(self, old_text_obj, new_text)

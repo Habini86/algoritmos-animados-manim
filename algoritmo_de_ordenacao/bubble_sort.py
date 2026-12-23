@@ -1,4 +1,6 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array
+from dsa_manim.components.caption import build_paragraph_caption, replace_caption
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -8,31 +10,19 @@ class BubbleSortScene(Scene):
         array = get_int_list([8, 7, 3, 9, 4])
         n = len(array)
 
-        # Cria os quadrados com os números
-        squares = VGroup(*[
-            Square(side_length=1).set_fill(BLUE, opacity=0.5).move_to(RIGHT * i * 1.2)
-            for i in range(n)
-        ])
-        numbers = VGroup(*[
-            Text(str(num), font=FONT_MONO).move_to(squares[i].get_center())
-            for i, num in enumerate(array)
-        ])
-        
-        # Adiciona índices embaixo dos quadrados (FIXOS NA TELA)
-        indices = VGroup(*[
-            Text(f"[{i}]", font_size=18, color=GRAY, font=FONT_MONO)
-            .next_to(squares[i], DOWN, buff=0.2)
-            for i in range(n)
-        ])
-
-        # Agrupa apenas o que move
-        movable_group = VGroup(squares, numbers).move_to(ORIGIN)
-        # Movemos os índices para alinhar com o grupo centralizado
-        indices.next_to(movable_group, DOWN, buff=0.2)
-        
-        # Ajuste fino: Alinhar cada índice individualmente
-        for i in range(n):
-            indices[i].next_to(squares[i], DOWN, buff=0.2)
+        squares, numbers, indices = build_box_array(
+            array,
+            side_length=1.0,
+            spacing=1.2,
+            fill_color=BLUE,
+            fill_opacity=0.5,
+            stroke_color=None,
+            index_format="[{i}]",
+            index_font_size=18,
+            index_color=GRAY,
+            index_buff=0.2,
+        )
+        movable_group = VGroup(squares, numbers)
 
         self.play(FadeIn(movable_group), FadeIn(indices))
         self.wait(1.5)
@@ -58,18 +48,12 @@ class BubbleSortScene(Scene):
                     exp_text += f"{num_a} <= {num_b} Manter."
 
                 # Atualiza explicação
-                if explanation:
-                    self.remove(explanation)
-                
-                explanation = Paragraph(
+                new_exp = build_paragraph_caption(
                     exp_text,
-                    alignment="center",
                     font_size=24,
                     line_spacing=0.9,
-                    font=FONT_MONO
                 ).next_to(movable_group, UP, buff=1.0)
-                
-                self.add(explanation)
+                explanation = replace_caption(self, explanation, new_exp)
 
                 # Destaca (mais lento)
                 self.play(
@@ -129,13 +113,12 @@ class BubbleSortScene(Scene):
             "Continua até que nenhuma troca seja necessária.\n"
             "Complexidade: O(n²) no pior caso."
         )
-        final_explanation = Paragraph(
+        final_explanation = build_paragraph_caption(
             final_explanation_text,
-            alignment="center",
             font_size=22,
             line_spacing=0.9,
-            font=FONT_MONO
-        ).set(max_width=11)
+            max_width=11,
+        )
         final_explanation.move_to(ORIGIN + UP * 0.5)
         
         # Remove array antes da explicação

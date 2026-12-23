@@ -1,4 +1,5 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -8,28 +9,20 @@ class QuickSortScene(Scene):
         array = get_int_list([8, 3, 7, 4, 2, 6, 5, 1])
         n = len(array)
 
-        # Cria os quadrados com os números (espaçamento ajustado)
-        squares = VGroup(*[
-            Square(side_length=0.8).set_fill(BLUE, opacity=0.5).move_to(RIGHT * i * 1.0)
-            for i in range(n)
-        ])
-        numbers = VGroup(*[
-            Text(str(num), font=FONT_MONO, font_size=24).move_to(squares[i].get_center())
-            for i, num in enumerate(array)
-        ])
-        
-        # Adiciona índices embaixo dos quadrados (FIXOS)
-        indices = VGroup(*[
-            Text(f"[{i}]", font_size=16, color=GRAY, font=FONT_MONO)
-            .next_to(squares[i], DOWN, buff=0.15)
-            for i in range(n)
-        ])
-
-        # Agrupa para facilitar movimentação (sem incluir índices no movimento)
-        main_group = VGroup(squares, numbers).move_to(ORIGIN)
-        # Posiciona índices após centralização
-        for i in range(n):
-            indices[i].next_to(squares[i], DOWN, buff=0.15)
+        squares, numbers, indices = build_box_array(
+            array,
+            side_length=0.8,
+            spacing=1.0,
+            fill_color=BLUE,
+            fill_opacity=0.5,
+            stroke_color=None,
+            text_font_size=24,
+            index_format="[{i}]",
+            index_font_size=16,
+            index_color=GRAY,
+            index_buff=0.15,
+        )
+        main_group = VGroup(squares, numbers)
         
         title = Text("Quick Sort - Partição Lomuto", font_size=36, color=BLUE).to_edge(UP)
         self.play(FadeIn(main_group), FadeIn(indices), Write(title))

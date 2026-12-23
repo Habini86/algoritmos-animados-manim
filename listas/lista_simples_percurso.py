@@ -1,43 +1,19 @@
 from manim import *
+from dsa_manim.components.array_view import build_linear_nodes, build_pointer_indicator, linear_node_arrow
 from dsa_manim.theme import FONT_MONO
-import numpy as np
 
 
 class ListaSimplesPercurso(Scene):
     def construct(self):
         valores = [1, 3, 5, 7]
-
         node_w, node_h = 1.1, 0.7
         dx = 1.6
-
         n = len(valores)
-        start_x = -((n - 1) * dx) / 2
-        centers = [np.array([start_x + i * dx, 0.0, 0.0]) for i in range(n)]
 
-        nos = VGroup(
-            *[Rectangle(width=node_w, height=node_h).set_stroke(WHITE, width=2).move_to(centers[i]) for i in range(n)]
-        )
-        textos = VGroup(
-            *[Text(str(v), font=FONT_MONO).scale(0.5).move_to(centers[i]) for i, v in enumerate(valores)]
-        )
-
-        def seta_linear(i, j, color=GRAY):
-            a = nos[i].get_edge_center(RIGHT)
-            b = nos[j].get_edge_center(LEFT)
-            return Arrow(a, b, buff=0.08, stroke_width=2.5, color=color)
-
-        arestas = VGroup(*[seta_linear(i, i + 1) for i in range(n - 1)])
-
-        # Índices
-        indices = VGroup(
-            *[Text(str(i), font=FONT_MONO).scale(0.35).next_to(nos[i], DOWN, buff=0.2) for i in range(n)]
-        )
-
+        _, nos, textos, indices = build_linear_nodes(valores, node_w=node_w, node_h=node_h, dx=dx)
+        arestas = VGroup(*[linear_node_arrow(nos, i, i + 1) for i in range(n - 1)])
         base_group = VGroup(nos, textos, indices, arestas)
-
-        # Head
-        head_arrow = Arrow(ORIGIN, DOWN * 0.5, buff=0, color=YELLOW, stroke_width=3).next_to(nos[0], UP, buff=0.05)
-        head_label = Text("head", font=FONT_MONO, font_size=16, color=YELLOW).next_to(head_arrow, UP, buff=0.12)
+        head_arrow, head_label = build_pointer_indicator(nos[0], label_text="head")
 
         # Legenda
         legenda = Text("Percurso (lista simples)", font=FONT_MONO, font_size=24)

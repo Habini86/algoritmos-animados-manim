@@ -1,26 +1,22 @@
 from manim import *
+from dsa_manim.components.array_view import build_box_array, build_pointer_indicator
 from dsa_manim.theme import FONT_MONO
 
 
 class ListaRemocao(Scene):
     def construct(self):
-        # Lista base e posição de remoção (0-based)
+        # Lista base e posição de remoção 0-based
         valores = [1, 3, 5, 7, 9, 11]
         pos = 2
 
-        # Caixas e números
-        caixas = VGroup(
-            *[Square(side_length=1).set_stroke(WHITE).shift(RIGHT * i) for i in range(len(valores))]
+        caixas, textos, indices = build_box_array(
+            valores,
+            side_length=1.0,
+            spacing=1.0,
+            text_scale=0.6,
+            index_scale=0.4,
         )
-        textos = VGroup(
-            *[Text(str(n), font=FONT_MONO).scale(0.6).move_to(caixas[i].get_center()) for i, n in enumerate(valores)]
-        )
-        grupo = VGroup(caixas, textos).move_to(ORIGIN)
-
-        # Índices
-        indices = VGroup(
-            *[Text(str(i), font=FONT_MONO).scale(0.4).next_to(caixas[i], DOWN, buff=0.2) for i in range(len(valores))]
-        )
+        grupo = VGroup(caixas, textos)
 
         # Legenda inferior
         legenda = Text(f"Removendo posição {pos}", font=FONT_MONO, font_size=28)
@@ -45,12 +41,13 @@ class ListaRemocao(Scene):
         caixas_shift = [caixas[i] for i in shift_indices]
         textos_shift = [textos[i] for i in shift_indices]
 
-        # Indicador de remoção (seta menor)
-        seta = Arrow(ORIGIN, DOWN * 0.6, buff=0, color=YELLOW, stroke_width=4).next_to(
-            alvo_caixa, UP, buff=0.05
-        )
-        rot_seta = Text("Remover", font=FONT_MONO, font_size=20, color=YELLOW).next_to(
-            seta, UP, buff=0.12
+        # Indicador de remoção
+        seta, rot_seta = build_pointer_indicator(
+            alvo_caixa,
+            label_text="Remover",
+            arrow_length=0.6,
+            stroke_width=4,
+            font_size=20,
         )
         self.play(FadeIn(seta), Write(rot_seta))
         self.wait(0.4)
