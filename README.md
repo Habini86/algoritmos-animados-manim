@@ -4,6 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Manim Community](https://img.shields.io/badge/Manim-Community%20Edition-brightgreen.svg)](https://www.manim.community/)
 [![Scenes](https://img.shields.io/badge/scenes-40%20animations-purple.svg)](Videos)
+[![Release](https://img.shields.io/github/v/release/Habini86/algoritmos-animados-manim?color=orange)](https://github.com/Habini86/algoritmos-animados-manim/releases)
 
 > **English** | [Português — Brasil](#português--brasil)
 
@@ -66,13 +67,21 @@ Rendered videos are saved inside Manim's default `media/` output directory.
 
 ## Roadmap
 
-Engineering progress and planned improvements are tracked publicly in [GitHub Issues](https://github.com/Habini86/algoritmos-animados-manim/issues):
+Completed milestones shipped in [v0.2.0](CHANGELOG.md):
 
-- Completed: automated `pytest` test suite covering scene inventory, pure algorithm logic, a 32-scene dry-run baseline oracle, and 6 PNG smoke renders in GitHub Actions CI.
-- Completed: cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
-- Completed: modular `dsa_manim` package extracting `BaseAlgorithmScene`, shared binary tree layouts, array and list builders, caption helpers, and state panel components across tree, list, sorting, search, and graph scripts.
-- Completed: bilingual `pt-BR` and `en-US` localization layer using `dsa_manim.i18n` and JSON catalogs, plus the CLI `--lang` flag covering sorting, graph, search, and shared state panel captions.
-- Completed: curriculum expansion adding 8 bilingual animations covering Kruskal and Prim MST, A\* Search, Topological Sort using Kahn algorithm, Hash Tables using chaining and linear probing, 0/1 Knapsack, and LCS.
+- Automated `pytest` test suite covering scene inventory, pure algorithm logic, a 40-scene dry-run baseline oracle, and 7 PNG smoke renders in GitHub Actions CI.
+- Cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
+- Modular `dsa_manim` package extracting `BaseAlgorithmScene`, shared binary tree layouts, array and list builders, caption helpers, and state panel components across tree, list, sorting, search, and graph scripts.
+- Bilingual `pt-BR` and `en-US` localization layer using `dsa_manim.i18n` and JSON catalogs, plus the CLI `--lang` flag covering sorting, graph, search, and shared state panel captions.
+- Curriculum expansion adding 8 bilingual animations covering Kruskal and Prim MST, A\* Search, Topological Sort using Kahn algorithm, Hash Tables using chaining and linear probing, 0/1 Knapsack, and LCS.
+
+Next cycle — v0.3.0 roadmap tracked in [GitHub Issues](https://github.com/Habini86/algoritmos-animados-manim/issues):
+
+- Complete bilingual `en-US` and `pt-BR` localization across the remaining 21 tree, list, and linear structure scenes.
+- Extend runtime CLI parameterization across all 40 scenes including graphs, heaps, AVL rotations, and linked lists.
+- Add a synchronized pseudocode highlight and live operation counter panel to `dsa_manim`.
+- Embed lightweight GIF previews in README and automate PyPI publishing on tagged releases.
+- Add indexing and all-pairs graph animations covering Trie prefix trees, B-Trees, and Floyd-Warshall.
 
 ## Contributing
 

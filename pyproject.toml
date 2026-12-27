@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "algoritmos-animados-manim"
-version = "0.1.0"
-description = "Programmatic Manim animations for 32 classic Data Structures & Algorithms scenes in Python"
+version = "0.2.0"
+description = "Programmatic Manim animations and CLI for 40 classic and advanced Data Structures & Algorithms scenes in Python"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.10"
 authors = [
     { name = "Vinicius Rodrigues Zerbini" },
@@ -30,6 +30,8 @@ dsa-manim = "dsa_manim.cli:main"
 [project.urls]
 Repository = "https://github.com/Habini86/algoritmos-animados-manim"
 Issues = "https://github.com/Habini86/algoritmos-animados-manim/issues"
+Changelog = "https://github.com/Habini86/algoritmos-animados-manim/blob/master/CHANGELOG.md"
+Releases = "https://github.com/Habini86/algoritmos-animados-manim/releases"
 
 [tool.setuptools.packages.find]
 include = ["dsa_manim*"]
