@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.components.caption import build_paragraph_caption
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -20,11 +21,11 @@ class MergeSortScene(Scene):
             blocks.append(group)
         
         explanation = Paragraph(
-            "Iniciando Merge Sort: Dividir para Conquistar",
+            t("sort.merge.start"),
             alignment="center", font=FONT_MONO, font_size=24
         ).to_edge(DOWN, buff=0.5)
         
-        title = Text("Merge Sort", font_size=36, color=BLUE).to_edge(UP)
+        title = Text(t("sort.merge.title"), font_size=36, color=BLUE).to_edge(UP)
 
         self.play(
             *[FadeIn(b) for b in blocks],
@@ -38,7 +39,7 @@ class MergeSortScene(Scene):
         
         # Finalização da ordenação
         self.play(FadeOut(explanation))
-        final_label = Text("Ordenação Concluída!", color=GREEN, font_size=32).to_edge(DOWN, buff=1)
+        final_label = Text(t("sort.merge.completed"), color=GREEN, font_size=32).to_edge(DOWN, buff=1)
         self.play(
             *[b[0].animate.set_fill(GREEN, opacity=0.8) for b in blocks],
             Write(final_label)
@@ -61,17 +62,9 @@ class MergeSortScene(Scene):
         self.play(Transform(text_obj, new_text), run_time=0.6)
 
     def show_final_explanation(self):
-        title = Text("Resumo: Merge Sort", font_size=36, color=BLUE).to_edge(UP)
+        title = Text(t("sort.merge.summary_title"), font_size=36, color=BLUE).to_edge(UP)
         
-        text_content = (
-            "• Estratégia: Dividir para Conquistar (Divide & Conquer)\n\n"
-            "• Passo 1 (Divisão): Divide a lista recursivamente ao meio\n"
-            "  até ter sublistas de 1 elemento (já ordenadas).\n\n"
-            "• Passo 2 (Conquista/Merge): Reconstrói a lista mesclando\n"
-            "  as sublistas de forma ordenada.\n\n"
-            "• Complexidade: O(n log n) em todos os casos.\n"
-            "  (Muito eficiente para grandes volumes de dados)"
-        )
+        text_content = t("sort.merge.summary_body")
         
         body = Paragraph(
             text_content, alignment="left", font=FONT_MONO, font_size=22, line_spacing=0.8
@@ -91,7 +84,7 @@ class MergeSortScene(Scene):
         sub_left = blocks[start_index : split + 1]
         sub_right = blocks[split + 1 : end_index + 1]
         
-        self.update_text(exp_obj, f"Dividindo: Esquerda [{start_index}-{split}] | Direita [{split+1}-{end_index}]")
+        self.update_text(exp_obj, t("sort.merge.divide_range", left=start_index, mid=split, next_mid=split + 1, right=end_index))
         self.wait(1.5)
         
         shift_x = 0.5
@@ -108,7 +101,7 @@ class MergeSortScene(Scene):
         self.merge_sort_visual(blocks, split + 1, end_index, depth + 1, spacing, exp_obj)
 
         # --- ETAPA 2: MESCLAGEM (Merge) ---
-        self.update_text(exp_obj, f"Mesclando sublistas ordenadas...")
+        self.update_text(exp_obj, t("sort.merge.merging_sublists"))
         self.wait(1.5)
         
         n1 = split - start_index + 1
@@ -136,17 +129,17 @@ class MergeSortScene(Scene):
             # Lógica de escolha
             if i >= len(left_side):
                 chosen = right_side[j]
-                self.update_text(exp_obj, f"Copiando restante da direita: {chosen[1].text}")
+                self.update_text(exp_obj, t("sort.merge.copy_right", value=chosen[1].text))
                 j += 1
             elif j >= len(right_side):
                 chosen = left_side[i]
-                self.update_text(exp_obj, f"Copiando restante da esquerda: {chosen[1].text}")
+                self.update_text(exp_obj, t("sort.merge.copy_left", value=chosen[1].text))
                 i += 1
             else:
                 val_l = int(left_side[i][1].text)
                 val_r = int(right_side[j][1].text)
                 
-                self.update_text(exp_obj, f"Comparando: {val_l} vs {val_r}")
+                self.update_text(exp_obj, t("sort.merge.comparing", val_l=val_l, val_r=val_r))
                 
                 self.play(
                     left_side[i][0].animate.set_fill(YELLOW, opacity=0.8),
@@ -157,11 +150,11 @@ class MergeSortScene(Scene):
                 
                 if val_l <= val_r:
                     chosen = left_side[i]
-                    self.update_text(exp_obj, f"{val_l} ≤ {val_r} → Escolhendo {val_l}")
+                    self.update_text(exp_obj, t("sort.merge.choose_left", val_l=val_l, val_r=val_r))
                     i += 1
                 else:
                     chosen = right_side[j]
-                    self.update_text(exp_obj, f"{val_r} < {val_l} → Escolhendo {val_r}")
+                    self.update_text(exp_obj, t("sort.merge.choose_right", val_l=val_l, val_r=val_r))
                     j += 1
                 
                 # Reseta cor dos comparados (o escolhido ficará verde na próxima animação)

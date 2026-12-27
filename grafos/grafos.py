@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.base import BaseAlgorithmScene
+from dsa_manim.i18n import t
 from dsa_manim.theme import FONT_MONO
 from collections import deque
 
@@ -13,12 +14,12 @@ def bfs(adj, start):
     fila = deque([start])
     visto = {start}
     passos = [
-        {"action": "enqueue", "node": start, "from": None, "queue": list(fila), "msg": f"Começa em {start}, enfileira."}
+        {"action": "enqueue", "node": start, "from": None, "queue": list(fila), "msg": t("graph.bfs.start_enqueue", node=start)}
     ]
     while fila:
         u = fila.popleft()
         visitados.append(u)
-        passos.append({"action": "dequeue", "node": u, "from": None, "queue": list(fila), "msg": f"Remove {u} da fila e visita."})
+        passos.append({"action": "dequeue", "node": u, "from": None, "queue": list(fila), "msg": t("graph.bfs.dequeue_visit", node=u)})
         for v in adj[u]:
             if v not in visto:
                 visto.add(v)
@@ -29,7 +30,7 @@ def bfs(adj, start):
                         "node": v,
                         "from": u,
                         "queue": list(fila),
-                        "msg": f"Descobre {v} a partir de {u} e enfileira.",
+                        "msg": t("graph.bfs.discover_enqueue", node=v, src=u),
                     }
                 )
     return visitados, passos
@@ -49,7 +50,7 @@ def dfs(adj, start):
     descobertos = {start}   # evita empilhar duplicados
 
     passos = [
-        {"action": "push", "node": start, "from": None, "stack": list(pilha), "msg": f"Começa em {start}, empilha."}
+        {"action": "push", "node": start, "from": None, "stack": list(pilha), "msg": t("graph.dfs.start_push", node=start)}
     ]
 
     while pilha:
@@ -59,21 +60,19 @@ def dfs(adj, start):
             "node": u,
             "from": None,
             "stack": list(pilha),
-            "msg": f"Desempilha {u}."
+            "msg": t("graph.dfs.pop_node", node=u)
         })
 
-        # Se já visitou esse nó (pode ter sido empilhado mais de uma vez), ignora
         if u in vistos:
             passos.append({
                 "action": "skip",
                 "node": u,
                 "from": None,
                 "stack": list(pilha),
-                "msg": f"{u} já foi visitado, ignora."
+                "msg": t("graph.dfs.skip_visited", node=u)
             })
             continue
 
-        # Visita agora
         vistos.add(u)
         visitados.append(u)
         passos.append({
@@ -81,10 +80,9 @@ def dfs(adj, start):
             "node": u,
             "from": None,
             "stack": list(pilha),
-            "msg": f"Visita {u}."
+            "msg": t("graph.dfs.visit_node", node=u)
         })
 
-        # Empilha vizinhos em ordem reversa para manter a ordem de visita desejada
         for v in reversed(adj[u]):
             if v in vistos or v in descobertos:
                 continue
@@ -95,7 +93,7 @@ def dfs(adj, start):
                 "node": v,
                 "from": u,
                 "stack": list(pilha),
-                "msg": f"Descobre {v} a partir de {u} e empilha."
+                "msg": t("graph.dfs.discover_push", node=v, src=u)
             })
 
     return visitados, passos
@@ -173,7 +171,7 @@ class GrafoBFS(_BaseGrafo):
     COR_ARESTA = BLUE_B
 
     def construct(self):
-        legenda = Text(self.TITULO, font=FONT_MONO, font_size=28).to_edge(DOWN)
+        legenda = Text(t("graph.bfs.title"), font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g = self.setup_graph()
@@ -187,7 +185,7 @@ class GrafoBFS(_BaseGrafo):
         visited_panel = VGroup()
 
         def build_queue_panel(state):
-            title = Text("Fila", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text(t("panel.queue"), font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             for val in state:
                 rect = RoundedRectangle(corner_radius=0.08, width=0.55, height=0.55, fill_opacity=0.9, fill_color=GRAY, stroke_color=WHITE, stroke_width=2)
@@ -211,7 +209,7 @@ class GrafoBFS(_BaseGrafo):
                 self.play(Transform(queue_panel, new_panel), run_time=self.rt(0.4))
 
         def build_visited_panel(order):
-            title = Text("Visitados", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text(t("panel.visited"), font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             items = VGroup()
             for val in order:
                 dot = Circle(radius=0.12, fill_opacity=1, fill_color=GREEN, stroke_width=0)
@@ -258,7 +256,7 @@ class GrafoBFS(_BaseGrafo):
                 self.play(g[v].animate.set_fill(self.COR_NO, opacity=0.6), run_time=self.rt(0.4))
             self.wait(self.rt(0.1))
 
-        fim = Text("BFS concluida", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text(t("graph.bfs.completed"), font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(1.0))
         self.play(FadeOut(g), FadeOut(legenda), FadeOut(queue_panel), FadeOut(visited_panel), run_time=self.rt(0.8))
@@ -270,7 +268,7 @@ class GrafoDFS(_BaseGrafo):
     COR_ARESTA = YELLOW  # manter arestas percorridas em amarelo
 
     def construct(self):
-        legenda = Text(self.TITULO, font=FONT_MONO, font_size=28).to_edge(DOWN)
+        legenda = Text(t("graph.dfs.title"), font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g = self.setup_graph()
@@ -284,7 +282,7 @@ class GrafoDFS(_BaseGrafo):
         visited_panel = VGroup()
 
         def build_stack_panel(state):
-            title = Text("Pilha", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text(t("panel.stack"), font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             # topo da pilha é o fim da lista; desenhamos de baixo para cima
             for val in state:
@@ -309,7 +307,7 @@ class GrafoDFS(_BaseGrafo):
                 self.play(Transform(stack_panel, new_panel), run_time=self.rt(0.4))
 
         def build_visited_panel(order):
-            title = Text("Visitados", font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text(t("panel.visited"), font=FONT_MONO, font_size=24, color=WHITE).set_stroke(BLACK, 3, background=True)
             items = VGroup()
             for val in order:
                 dot = Circle(radius=0.12, fill_opacity=1, fill_color=GREEN, stroke_width=0)
@@ -363,7 +361,7 @@ class GrafoDFS(_BaseGrafo):
                 self.play(g[v].animate.set_fill(self.COR_NO, opacity=0.6), run_time=self.rt(0.4))
 
 
-        fim = Text("DFS concluida", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text(t("graph.dfs.completed"), font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(1.0))
         self.play(FadeOut(g), FadeOut(legenda), FadeOut(stack_panel), FadeOut(visited_panel), run_time=self.rt(0.8))

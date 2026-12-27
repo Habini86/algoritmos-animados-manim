@@ -1,6 +1,7 @@
 from manim import *
 from dsa_manim.components.array_view import build_box_array
 from dsa_manim.components.caption import build_paragraph_caption, replace_caption
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -35,17 +36,14 @@ class BubbleSortScene(Scene):
                 idx_a, idx_b = j, j+1
                 num_a, num_b = array[idx_a], array[idx_b]
                 
-                # Texto explicativo com quebra de linha após :
-                exp_text = (
-                    f"Comparando índice \n{num_a}[{idx_a}] com {num_b}[{idx_b}]\n"
-                )
+                exp_text = t("sort.bubble.compare_header", num_a=num_a, idx_a=idx_a, num_b=num_b, idx_b=idx_b)
                 
                 swap_needed = num_a > num_b
                 
                 if swap_needed:
-                    exp_text += f"{num_a} > {num_b} Trocar!"
+                    exp_text += t("sort.bubble.swap_needed", num_a=num_a, num_b=num_b)
                 else:
-                    exp_text += f"{num_a} <= {num_b} Manter."
+                    exp_text += t("sort.bubble.keep_order", num_a=num_a, num_b=num_b)
 
                 # Atualiza explicação
                 new_exp = build_paragraph_caption(
@@ -95,7 +93,7 @@ class BubbleSortScene(Scene):
 
         # Texto Final
         final_text = Text(
-            "Array Ordenado!",
+            t("sort.bubble.array_sorted"),
             font=FONT_MONO, 
             font_size=32,
             color=GREEN
@@ -106,13 +104,7 @@ class BubbleSortScene(Scene):
         self.play(FadeOut(final_text), run_time=0.7)
         
         # Explicação final do algoritmo
-        final_explanation_text = (
-            "Bubble Sort:\n\n"
-            "Compara elementos adjacentes repetidamente.\n"
-            "A cada passagem, o maior elemento 'flutua' para o final.\n"
-            "Continua até que nenhuma troca seja necessária.\n"
-            "Complexidade: O(n²) no pior caso."
-        )
+        final_explanation_text = t("sort.bubble.final_summary")
         final_explanation = build_paragraph_caption(
             final_explanation_text,
             font_size=22,

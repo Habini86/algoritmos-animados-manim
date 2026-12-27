@@ -38,6 +38,14 @@ manim -ql path/to/scene_file.py SceneClassName
 
 Please **do not commit** the generated `media/` folder or large `.mp4` files in pull requests.
 
+## Adding or Updating Translations
+
+On-screen captions for migrated modules live in `dsa_manim/locales/pt_BR.json` and `dsa_manim/locales/en_US.json`. To add or edit text:
+
+1. Add the exact same key and placeholder names to both JSON files.
+2. Read the string at runtime inside `construct` or helper functions using `t` from `dsa_manim.i18n`, never at module import time.
+3. Run `pytest tests/test_i18n.py -v` to confirm key parity, placeholder matching, and English dry-run rendering.
+
 ## Commit & Pull Request Guidelines
 
 - Fork the repository and create a descriptive feature branch such as `feat/...`, `fix/...`, `docs/...`, or `refactor/...`.
@@ -52,4 +60,5 @@ Please **do not commit** the generated `media/` folder or large `.mp4` files in 
 2. Instale as dependências com `pip install -r requirements.txt` e `pip install ruff pytest`.
 3. Antes de abrir o Pull Request, valide a sintaxe, o lint e os testes com `python -m compileall`, `ruff check .` e `pytest -v`, e teste a renderização da cena com `manim -ql`.
 4. **Não envie** a pasta `media/` nem novos arquivos `.mp4` grandes nos PRs.
-5. Descreva claramente o que foi alterado e referencie a Issue relacionada, se houver.
+5. Para legendas bilíngues, adicione as mesmas chaves e placeholders em `dsa_manim/locales/pt_BR.json` e `dsa_manim/locales/en_US.json`, usando `t` de `dsa_manim.i18n` em tempo de execução e validando com `pytest tests/test_i18n.py -v`.
+6. Descreva claramente o que foi alterado e referencie a Issue relacionada, se houver.

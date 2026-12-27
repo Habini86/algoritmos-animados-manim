@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.components.caption import build_paragraph_caption
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -32,7 +33,7 @@ class InsertionSortScene(Scene):
 
         # Texto de status
         status_text = Paragraph(
-            "Iniciando Insertion Sort...",
+            t("sort.insertion.start"),
             alignment="center", font=FONT_MONO, font_size=24
         ).to_edge(UP, buff=1)
 
@@ -51,7 +52,7 @@ class InsertionSortScene(Scene):
             key_block = blocks[i] # O objeto visual que vamos mover
             
             # --- Passo A: Selecionar o Pivô (Levantar) ---
-            new_text = f"Iteração {i}: Selecionamos o valor {key_val} (índice {i}).\nVamos encontrar a posição correta dele à esquerda."
+            new_text = t("sort.insertion.select_key", iter_num=i, key_val=key_val, idx=i)
             self.update_text(status_text, new_text)
             
             self.play(
@@ -68,7 +69,7 @@ class InsertionSortScene(Scene):
                 compare_block = blocks[j]
                 
                 # Texto de comparação
-                new_text = f"Comparando {key_val} com {compare_val}.\nComo {compare_val} > {key_val}, deslocamos {compare_val} para a direita."
+                new_text = t("sort.insertion.compare_shift", key_val=key_val, compare_val=compare_val)
                 self.update_text(status_text, new_text)
                 
                 # Destaca quem está sendo comparado
@@ -93,19 +94,19 @@ class InsertionSortScene(Scene):
             
             # Caso pare o loop
             if j >= 0:
-                new_text = f"Comparando {key_val} com {array[j]}.\n{key_val} >= {array[j]}, então paramos aqui."
+                new_text = t("sort.insertion.compare_stop", key_val=key_val, compare_val=array[j])
                 self.update_text(status_text, new_text)
                 # Destaque rápido para mostrar que comparou e validou
                 self.play(blocks[j].animate.set_color(GREEN), run_time=0.5)
                 self.play(blocks[j].animate.set_color(BLUE), run_time=0.3)
                 self.wait(1)
             else:
-                new_text = f"Chegamos ao início da lista."
+                new_text = t("sort.insertion.reached_start")
                 self.update_text(status_text, new_text)
                 self.wait(1)
 
             # --- Passo C: Inserção (Descer) ---
-            new_text = f"Inserimos {key_val} na posição {j+1} (o 'buraco' disponível)."
+            new_text = t("sort.insertion.insert_hole", key_val=key_val, pos=j + 1)
             self.update_text(status_text, new_text)
             
             # Coloca o pivô na posição correta
@@ -127,12 +128,7 @@ class InsertionSortScene(Scene):
             self.wait(1)
 
         # 3. Explicação Final
-        final_text_str = (
-            "Insertion Sort Concluído!\n\n"
-            "Imagine organizar cartas na mão: pegamos uma carta,\n"
-            "e a inserimos na posição correta entre as anteriores.\n"
-            "Complexidade: O(n²) no pior caso."
-        )
+        final_text_str = t("sort.insertion.final_summary")
         self.play(FadeOut(status_text))
         
         final_explanation = Paragraph(

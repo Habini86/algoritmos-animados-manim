@@ -48,9 +48,9 @@ You can render scenes using the unified `dsa-manim` CLI runner, which resolves c
 
 ```bash
 dsa-manim list
-dsa-manim render bubble_sort --quality low --data "5,2,9,1"
-dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6
-dsa-manim render GrafoDijkstra --quality high
+dsa-manim render bubble_sort --quality low --data "5,2,9,1" --lang en-US
+dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6 --lang en-US
+dsa-manim render GrafoDijkstra --quality high --lang en-US
 ```
 
 You can also invoke Manim directly using `-qh` for 1080p high quality, or `-ql` for fast 480p previews:
@@ -70,7 +70,7 @@ Engineering progress and planned improvements are tracked publicly in [GitHub Is
 - Completed: automated `pytest` test suite covering scene inventory, pure algorithm logic, a 32-scene dry-run baseline oracle, and 6 PNG smoke renders in GitHub Actions CI.
 - Completed: cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
 - Completed: modular `dsa_manim` package extracting `BaseAlgorithmScene`, shared binary tree layouts, array and list builders, caption helpers, and state panel components across tree, list, sorting, search, and graph scripts.
-- Add bilingual localization for English and Brazilian Portuguese on-screen scene captions.
+- Completed: bilingual `pt-BR` and `en-US` localization layer using `dsa_manim.i18n` and JSON catalogs, plus the CLI `--lang` flag covering sorting, graph, search, and shared state panel captions.
 - Expand curriculum coverage with Kruskal and Prim MST, A\* Search, Hash Tables, and Dynamic Programming scenes.
 
 ## Contributing
@@ -118,11 +118,11 @@ Para melhor compreensão, recomenda-se assistir aos vídeos partindo das estrutu
    ```bash
    pip install -e .
    ```
-2. Liste ou renderize qualquer cena usando a CLI `dsa-manim`, que seleciona fontes compatíveis com o sistema operacional e aceita entradas customizadas em cenas de ordenação, pesquisa e árvores:
+2. Liste ou renderize qualquer cena usando a CLI `dsa-manim`, que seleciona fontes compatíveis com o sistema operacional e aceita entradas customizadas e idioma via `--lang`:
    ```bash
    dsa-manim list
-   dsa-manim render bubble_sort --quality low --data "5,2,9,1"
-   dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6
+   dsa-manim render bubble_sort --quality low --data "5,2,9,1" --lang en-US
+   dsa-manim render PesquisaBinaria --quality low --data "2,4,6,8,10" --target 6 --lang pt-BR
    ```
 3. Se preferir, execute o Manim diretamente usando `-qh` para 1080p ou `-ql` para prévia rápida em 480p:
    ```bash

@@ -1,6 +1,7 @@
 from manim import *
 from dsa_manim.base import BaseAlgorithmScene
 from dsa_manim.components.state_panel import build_distance_table
+from dsa_manim.i18n import t
 from dsa_manim.theme import FONT_MONO
 import heapq
 
@@ -36,7 +37,7 @@ def dijkstra(adj, start):
     visited = set()
     heap = [(0, start)]
     steps = [{
-        "msg": f"Inicia em {start} com dist=0",
+        "msg": t("graph.dijkstra.start_dist", start=start),
         "dist": dist.copy(),
         "pred": pred.copy(),
         "visited": visited.copy(),
@@ -52,7 +53,7 @@ def dijkstra(adj, start):
             continue
         visited.add(u)
         steps.append({
-            "msg": f"Retira {u} da fila (dist={du})",
+            "msg": t("graph.dijkstra.pop_queue", node=u, dist=du),
             "dist": dist.copy(),
             "pred": pred.copy(),
             "visited": visited.copy(),
@@ -71,7 +72,7 @@ def dijkstra(adj, start):
                 pred[v] = u
                 heapq.heappush(heap, (new_d, v))
             steps.append({
-                "msg": f"Tenta relaxar {u}-{v} (w={w})" + (" melhora" if improved else " nao melhora"),
+                "msg": t("graph.dijkstra.relax_improved" if improved else "graph.dijkstra.relax_unchanged", u=u, v=v, w=w),
                 "dist": dist.copy(),
                 "pred": pred.copy(),
                 "visited": visited.copy(),
@@ -89,7 +90,7 @@ def bellman_ford(adj, edges, start):
     dist[start] = 0
     pred = {v: None for v in adj}
     steps = [{
-        "msg": f"Inicia em {start} com dist=0",
+        "msg": t("graph.bellman_ford.start_dist", start=start),
         "dist": dist.copy(),
         "pred": pred.copy(),
         "visited": set(),
@@ -111,7 +112,7 @@ def bellman_ford(adj, edges, start):
                 changed = True
                 improved = True
                 steps.append({
-                    "msg": f"Iter {i+1}: relaxa {u}-{v} (w={w}) melhora",
+                    "msg": t("graph.bellman_ford.iter_relax_improved", iter_num=i + 1, u=u, v=v, w=w),
                     "dist": dist.copy(),
                     "pred": pred.copy(),
                     "visited": set(),
@@ -126,7 +127,7 @@ def bellman_ford(adj, edges, start):
                 changed = True
                 improved = True
                 steps.append({
-                    "msg": f"Iter {i+1}: relaxa {v}-{u} (w={w}) melhora",
+                    "msg": t("graph.bellman_ford.iter_relax_improved", iter_num=i + 1, u=v, v=u, w=w),
                     "dist": dist.copy(),
                     "pred": pred.copy(),
                     "visited": set(),
@@ -137,7 +138,7 @@ def bellman_ford(adj, edges, start):
                 })
             if not improved:
                 steps.append({
-                    "msg": f"Iter {i+1}: verifica {u}-{v} (w={w}) sem melhora",
+                    "msg": t("graph.bellman_ford.iter_check_unchanged", iter_num=i + 1, u=u, v=v, w=w),
                     "dist": dist.copy(),
                     "pred": pred.copy(),
                     "visited": set(),
@@ -148,7 +149,7 @@ def bellman_ford(adj, edges, start):
                 })
         if not changed:
             steps.append({
-                "msg": f"Iter {i+1}: nenhuma melhora, encerra cedo",
+                "msg": t("graph.bellman_ford.iter_early_stop", iter_num=i + 1),
                 "dist": dist.copy(),
                 "pred": pred.copy(),
                 "visited": set(),
@@ -202,7 +203,7 @@ class GrafoDijkstra(_BaseWeighted):
     TITULO = "Dijkstra"
 
     def construct(self):
-        legenda = Text(f"Dijkstra (origem A)", font=FONT_MONO, font_size=28).to_edge(DOWN)
+        legenda = Text(t("graph.dijkstra.title", start="A"), font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g, weights = self.setup_graph()
@@ -217,7 +218,7 @@ class GrafoDijkstra(_BaseWeighted):
         queue_panel = VGroup()
 
         def build_queue_panel(heap_state):
-            title = Text("Fila (min-heap)", font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 3, background=True)
+            title = Text(t("panel.min_heap_queue"), font=FONT_MONO, font_size=22, color=WHITE).set_stroke(BLACK, 3, background=True)
             boxes = VGroup()
             for dist_v, node in sorted(heap_state):
                 rect = RoundedRectangle(corner_radius=0.08, width=0.9, height=0.55, fill_opacity=0.9, fill_color=GRAY, stroke_color=WHITE, stroke_width=2)
@@ -269,7 +270,7 @@ class GrafoDijkstra(_BaseWeighted):
                     self.play(g.edges[ek].animate.set_stroke(self.COR_EDGE_DEFAULT, width=3), run_time=self.rt(0.3))
             self.wait(self.rt(0.05))
 
-        fim = Text("Dijkstra concluído", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text(t("graph.dijkstra.completed"), font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(0.8))
         self.play(FadeOut(g), FadeOut(weights), FadeOut(panel), FadeOut(highlights), FadeOut(queue_panel), FadeOut(legenda), run_time=self.rt(0.8))
@@ -279,7 +280,7 @@ class GrafoBellmanFord(_BaseWeighted):
     TITULO = "Bellman-Ford"
 
     def construct(self):
-        legenda = Text(f"Bellman-Ford (origem A)", font=FONT_MONO, font_size=28).to_edge(DOWN)
+        legenda = Text(t("graph.bellman_ford.title", start="A"), font=FONT_MONO, font_size=28).to_edge(DOWN)
         self.play(Write(legenda), run_time=self.rt(0.8))
 
         g, weights = self.setup_graph()
@@ -319,7 +320,7 @@ class GrafoBellmanFord(_BaseWeighted):
                     self.play(g.edges[ek].animate.set_stroke(self.COR_EDGE_DEFAULT, width=3), run_time=self.rt(0.3))
             self.wait(self.rt(0.05))
 
-        fim = Text("Bellman-Ford concluído", font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
+        fim = Text(t("graph.bellman_ford.completed"), font=FONT_MONO, font_size=26, color=GREEN).to_edge(DOWN)
         self.play(Transform(legenda, fim), run_time=self.rt(0.6))
         self.wait(self.rt(0.8))
         self.play(FadeOut(g), FadeOut(weights), FadeOut(panel), FadeOut(legenda), run_time=self.rt(0.8))

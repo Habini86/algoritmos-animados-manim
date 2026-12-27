@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.components.array_view import build_box_array
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list, get_int_param
 from dsa_manim.theme import FONT_MONO
 
@@ -17,15 +18,14 @@ class PesquisaBinaria(Scene):
         )
         grupo = VGroup(caixas, textos)
 
-        # Legenda inferior
-        legenda = Text(f"Procurando o número {alvo}...", font=FONT_MONO, font_size=28)
+        legenda = Text(t("search.binary.searching", target=alvo), font=FONT_MONO, font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
         self.play(Create(caixas), Write(textos))
         self.play(Write(indices))
         self.play(Write(legenda))
         intro = Text(
-            f"Busca binária: array ordenado, alvo = {alvo}",
+            t("search.binary.intro", target=alvo),
             font=FONT_MONO, font_size=24
         )
         intro.next_to(grupo, DOWN * 2.5)
@@ -73,9 +73,9 @@ class PesquisaBinaria(Scene):
                 seta_dir.shift(RIGHT * 0.12)
 
             # Legendas com posicionamento anti-sobreposição
-            txt_esq = Text("Esquerda", font=FONT_MONO, font_size=20, color=BLUE)
-            txt_dir = Text("Direita", font=FONT_MONO, font_size=20, color=RED)
-            txt_meio = Text("Meio", font=FONT_MONO, font_size=20, color=YELLOW)
+            txt_esq = Text(t("search.binary.left_label"), font=FONT_MONO, font_size=20, color=BLUE)
+            txt_dir = Text(t("search.binary.right_label"), font=FONT_MONO, font_size=20, color=RED)
+            txt_meio = Text(t("search.binary.mid_label"), font=FONT_MONO, font_size=20, color=YELLOW)
 
             # Posições base das legendas (acima das setas)
             txt_esq.next_to(seta_esq, UP, buff=0.12)
@@ -104,18 +104,17 @@ class PesquisaBinaria(Scene):
             )
             self.wait(0.6)
             status = Text(
-                f"Passo {passo}/{total_passos}: intervalo [{esquerda}..{direita}], meio = {meio}",
+                t("search.binary.step_status", step=passo, total=total_passos, left=esquerda, right=direita, mid=meio),
                 font=FONT_MONO, font_size=24
             )
             status.next_to(grupo, DOWN * 2.5)
             self.play(Transform(legenda, status))
 
-            # Destaque no meio
             destaque = caixas[meio].copy().set_fill(YELLOW, opacity=0.5)
             self.play(FadeIn(destaque), run_time=0.4)
 
             nova_legenda = Text(
-                f"Verificando posição {meio} → {numeros[meio]}",
+                t("search.binary.checking_pos", mid=meio, value=numeros[meio]),
                 font=FONT_MONO, font_size=26
             )
             nova_legenda.next_to(grupo, DOWN * 2.5)
@@ -124,7 +123,7 @@ class PesquisaBinaria(Scene):
 
             if numeros[meio] == alvo:
                 self.play(destaque.animate.set_fill(GREEN, opacity=0.7))
-                achou = Text(f"Encontrado na posição {meio}!",
+                achou = Text(t("search.binary.found_at", pos=meio),
                              font=FONT_MONO, font_size=28, color=GREEN)
                 achou.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, achou))
@@ -143,7 +142,7 @@ class PesquisaBinaria(Scene):
             elif numeros[meio] < alvo:
                 self.play(destaque.animate.set_fill(RED, opacity=0.5))
                 direita_legenda = Text(
-                    "Número maior → procura na metade direita",
+                    t("search.binary.greater_go_right"),
                     font=FONT_MONO, font_size=26, color=YELLOW
                 )
                 direita_legenda.next_to(grupo, DOWN * 2.5)
@@ -162,7 +161,7 @@ class PesquisaBinaria(Scene):
             else:
                 self.play(destaque.animate.set_fill(RED, opacity=0.5))
                 esquerda_legenda = Text(
-                    "Número menor → procura na metade esquerda",
+                    t("search.binary.smaller_go_left"),
                     font=FONT_MONO, font_size=26, color=YELLOW
                 )
                 esquerda_legenda.next_to(grupo, DOWN * 2.5)
@@ -189,7 +188,7 @@ class PesquisaBinaria(Scene):
         # Se não encontrou, informa ao usuário
         if not encontrado:
             nao_encontrado = Text(
-                f"Número {alvo} não encontrado",
+                t("search.binary.not_found", target=alvo),
                 font=FONT_MONO, font_size=28, color=RED
             )
             nao_encontrado.next_to(grupo, DOWN * 2.5)

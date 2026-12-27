@@ -1,6 +1,7 @@
 from manim import *
 from dsa_manim.components.array_view import build_box_array
 from dsa_manim.components.caption import build_paragraph_caption, replace_caption
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -37,7 +38,7 @@ class SelectionSortScene(Scene):
             min_idx = i
 
             # Explicação inicial da iteração
-            exp_text = f"Iteração {i+1}: Buscando o menor valor a partir do índice {i}."
+            exp_text = t("sort.selection.iteration_search", iter_num=i + 1, idx=i)
             explanation = self.update_text(explanation, exp_text, group)
             self.wait(1.5) # Tempo ajustado
 
@@ -49,11 +50,11 @@ class SelectionSortScene(Scene):
                 # Se for a primeira iteração geral, vai devagar. Depois, acelera.
                 wait_time = 2.0 if i == 0 else 1.0 
 
-                exp_text = f"Comparando: {array[j]} < {array[min_idx]}?"
+                exp_text = t("sort.selection.compare_question", val_j=array[j], val_min=array[min_idx])
                 if array[j] < array[min_idx]:
-                    exp_text += " Sim! Novo menor encontrado."
+                    exp_text += t("sort.selection.yes_new_min")
                 else:
-                    exp_text += " Não."
+                    exp_text += t("sort.selection.no_keep_min")
                 
                 explanation = self.update_text(explanation, exp_text, group)
                 
@@ -75,7 +76,7 @@ class SelectionSortScene(Scene):
 
             # Troca
             if min_idx != i:
-                exp_text = f"Trocando {array[i]} com o menor encontrado {array[min_idx]}."
+                exp_text = t("sort.selection.swapping", val_i=array[i], val_min=array[min_idx])
                 explanation = self.update_text(explanation, exp_text, group)
                 self.wait(1)
 
@@ -108,11 +109,7 @@ class SelectionSortScene(Scene):
         # Finalização (Otimização do último elemento)
         self.play(squares[n-1].animate.set_fill(GREEN, opacity=0.5), run_time=0.5)
         
-        final_text = (
-            "Lista Ordenada!\n"
-            "O Selection Sort garante que a parte esquerda (verde)\n"
-            "cresce um elemento por vez até cobrir a lista."
-        )
+        final_text = t("sort.selection.final_summary")
         final_explanation = Paragraph(final_text, alignment="center", font=FONT_MONO, font_size=24).next_to(group, UP, buff=1.5)
         self.play(FadeIn(final_explanation))
         self.wait(5)

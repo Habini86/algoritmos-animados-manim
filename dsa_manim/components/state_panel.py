@@ -20,6 +20,7 @@ from manim import (
     VGroup,
 )
 
+from dsa_manim.i18n import t
 from dsa_manim.theme import FONT_MONO
 
 
@@ -31,13 +32,14 @@ def build_state_panel(
     title_size: float = 22,
     item_color: Any = YELLOW,
     font: str = FONT_MONO,
-    empty_text: str = "vazia",
+    empty_text: str | None = None,
 ) -> VGroup:
     """Build a corner panel showing a title above a vertical list of live items."""
+    resolved_empty = t("panel.empty") if empty_text is None else empty_text
     header = Text(title, font=font, font_size=title_size, color=WHITE).set_stroke(BLACK, 3, background=True)
     if not items:
         body = VGroup(
-            Text(empty_text, font=font, font_size=font_size, color=item_color).set_stroke(BLACK, 2, background=True)
+            Text(resolved_empty, font=font, font_size=font_size, color=item_color).set_stroke(BLACK, 2, background=True)
         )
     else:
         body = VGroup(
@@ -63,9 +65,9 @@ def build_distance_table(
 ) -> tuple[MobjectTable, VGroup]:
     """Build a distance and predecessor table with optional yellow cell highlights."""
     highlight_nodes = highlight or set()
-    row_vertices = [Text("Vertice", font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-    row_dist = [Text("Distancia", font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
-    row_pred = [Text("Predecessor", font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+    row_vertices = [Text(t("panel.vertex"), font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+    row_dist = [Text(t("panel.distance"), font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
+    row_pred = [Text(t("panel.predecessor"), font=font, font_size=22, color=WHITE).set_stroke(BLACK, 2, background=True)]
 
     for vertex in vertices:
         visited_txt = "*" if vertex in visited else ""

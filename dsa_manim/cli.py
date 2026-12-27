@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from dsa_manim.catalog import REPO_ROOT, SCRIPT_CATEGORIES, SceneEntry, list_scenes, resolve_scene
+from dsa_manim.i18n import normalize_lang
 
 QUALITY_FLAGS: dict[str, str] = {
     "low": "-ql",
@@ -59,6 +60,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Positive speed multiplier passed via DSA_SPEED to supported scenes.",
     )
     render_parser.add_argument(
+        "--lang",
+        default=None,
+        help="Caption language code passed via DSA_LANG, such as pt-BR or en-US.",
+    )
+    render_parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Pass --dry_run to Manim so frames are not written to disk.",
@@ -97,6 +103,7 @@ def build_env(
     data: str | None = None,
     target: int | None = None,
     speed: float | None = None,
+    lang: str | None = None,
 ) -> dict[str, str]:
     """Build the process environment with optional DSA parameter overrides."""
     env = os.environ.copy()
@@ -108,6 +115,8 @@ def build_env(
         if speed <= 0:
             raise ValueError(f"--speed must be greater than zero, got {speed}")
         env["DSA_SPEED"] = str(speed)
+    if lang is not None:
+        env["DSA_LANG"] = normalize_lang(lang)
     return env
 
 
@@ -139,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             media_dir=args.media_dir,
         )
-        env = build_env(data=args.data, target=args.target, speed=args.speed)
+        env = build_env(data=args.data, target=args.target, speed=args.speed, lang=args.lang)
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

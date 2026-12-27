@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.components.array_view import build_box_array
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list, get_int_param
 
 class PesquisaSequencial(Scene):
@@ -17,17 +18,14 @@ class PesquisaSequencial(Scene):
         )
         grupo = VGroup(caixas, textos)
 
-        # Legenda (texto inferior)
-        legenda = Text(f"Procurando o número {alvo}...", font_size=28)
+        legenda = Text(t("search.sequential.searching", target=alvo), font_size=28)
         legenda.next_to(grupo, DOWN * 2.5)
 
-        # Exibe todos os elementos iniciais
         self.play(Create(caixas), Write(textos))
         self.play(Write(indices))
         self.play(Write(legenda))
-        # Torna a legenda mais descritiva
         intro = Text(
-            f"Busca sequencial: procurar {alvo} da esquerda para a direita",
+            t("search.sequential.intro", target=alvo),
             font_size=26
         )
         intro.next_to(grupo, DOWN * 2.5)
@@ -47,7 +45,7 @@ class PesquisaSequencial(Scene):
             destaque = caixas[i].copy().set_fill(YELLOW, opacity=0.5)
             self.play(FadeIn(destaque), run_time=0.4)
             passo = Text(
-                f"Passo {i+1}/{total_passos}: verificar indice {i} -> {n}",
+                t("search.sequential.step_verify", step=i + 1, total=total_passos, idx=i, value=n),
                 font_size=24
             )
             passo.next_to(grupo, DOWN * 2.5)
@@ -56,7 +54,7 @@ class PesquisaSequencial(Scene):
 
             if n == alvo:
                 self.play(destaque.animate.set_fill(GREEN, opacity=0.7))
-                achou = Text(f"Encontrado na posição {i}!", font_size=28, color=GREEN)
+                achou = Text(t("search.sequential.found_at", pos=i), font_size=28, color=GREEN)
                 achou.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, achou))
                 self.wait(1.0)
@@ -64,7 +62,7 @@ class PesquisaSequencial(Scene):
                 break
             else:
                 self.play(destaque.animate.set_fill(RED, opacity=0.6))
-                nao_achou = Text("Não é o número...", font_size=26, color=RED)
+                nao_achou = Text(t("search.sequential.not_match"), font_size=26, color=RED)
                 nao_achou.next_to(grupo, DOWN * 2.5)
                 self.play(Transform(legenda, nao_achou))
                 self.wait(0.4)

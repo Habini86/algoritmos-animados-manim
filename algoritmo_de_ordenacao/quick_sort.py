@@ -1,5 +1,6 @@
 from manim import *
 from dsa_manim.components.array_view import build_box_array
+from dsa_manim.i18n import t
 from dsa_manim.params import get_int_list
 from dsa_manim.theme import FONT_MONO
 
@@ -24,13 +25,12 @@ class QuickSortScene(Scene):
         )
         main_group = VGroup(squares, numbers)
         
-        title = Text("Quick Sort - Partição Lomuto", font_size=36, color=BLUE).to_edge(UP)
+        title = Text(t("sort.quick.title"), font_size=36, color=BLUE).to_edge(UP)
         self.play(FadeIn(main_group), FadeIn(indices), Write(title))
         self.wait(1)
 
-        # Texto de explicação (variável da instância para acesso fácil)
         self.explanation = Paragraph(
-            "Iniciando Quick Sort...",
+            t("sort.quick.start"),
             alignment="center",
             font_size=22,
             line_spacing=0.9,
@@ -61,7 +61,7 @@ class QuickSortScene(Scene):
             brace_label = Text(f"[{low}..{high}]", font_size=18, color=YELLOW).next_to(brace, UP, buff=0.1)
             brace_group = VGroup(brace, brace_label)
             
-            update_msg(f"Particionando intervalo [{low} - {high}]\nEscolhendo pivô: {pivot} (índice {pivot_idx})")
+            update_msg(t("sort.quick.partition_range", low=low, high=high, pivot=pivot, pivot_idx=pivot_idx))
             self.play(Create(brace_group), run_time=0.8)
             
             # Destaca o pivô em vermelho
@@ -80,11 +80,11 @@ class QuickSortScene(Scene):
                     run_time=0.4
                 )
                 
-                exp_text = f"Comparando {array[j]} (índice {j}) com o pivô {pivot}"
+                exp_text = t("sort.quick.compare_header", val=array[j], idx=j, pivot=pivot)
                 if array[j] < pivot:
-                    exp_text += f"\n{array[j]} < {pivot}: será movido para a esquerda"
+                    exp_text += t("sort.quick.move_left", val=array[j], pivot=pivot)
                 else:
-                    exp_text += f"\n{array[j]} ≥ {pivot}: permanece à direita"
+                    exp_text += t("sort.quick.stay_right", val=array[j], pivot=pivot)
                 
                 update_msg(exp_text)
                 self.wait(2.5)
@@ -93,7 +93,7 @@ class QuickSortScene(Scene):
                     i += 1
                     if i != j:
                         # Troca arr[i] com arr[j]
-                        update_msg(f"Trocando {array[i]} (índice {i}) ↔ {array[j]} (índice {j})")
+                        update_msg(t("sort.quick.swap_elements", val_i=array[i], i=i, val_j=array[j], j=j))
                         
                         # Destaca ambos em verde antes da troca
                         self.play(
@@ -132,7 +132,7 @@ class QuickSortScene(Scene):
             
             # Coloca o pivô na posição correta
             final_pivot_pos = i + 1
-            update_msg(f"Colocando o pivô {pivot} na posição final {final_pivot_pos}")
+            update_msg(t("sort.quick.place_pivot", pivot=pivot, pos=final_pivot_pos))
             self.wait(1.5)
             
             if final_pivot_pos != high:
@@ -170,7 +170,7 @@ class QuickSortScene(Scene):
         def quick_sort(low, high, depth=0):
             if low < high:
                 # Explicação da partição
-                update_msg(f"Processando sublista do índice {low} ao {high}")
+                update_msg(t("sort.quick.processing_sublist", low=low, high=high))
                 self.wait(1.5)
                 
                 # Particiona e obtém o índice do pivô
@@ -178,19 +178,19 @@ class QuickSortScene(Scene):
                 
                 # Recursão para a esquerda do pivô
                 if low < pi - 1:
-                    update_msg("→ Ordenando sublista à ESQUERDA do pivô")
+                    update_msg(t("sort.quick.recurse_left"))
                     self.wait(2.5)  # AUMENTADO de 1.2 para 2.5 segundos
                     quick_sort(low, pi - 1, depth + 1)
                 
                 # Recursão para a direita do pivô
                 if pi + 1 < high:
-                    update_msg("→ Ordenando sublista à DIREITA do pivô")
+                    update_msg(t("sort.quick.recurse_right"))
                     self.wait(2.5)  # AUMENTADO de 1.2 para 2.5 segundos
                     quick_sort(pi + 1, high, depth + 1)
             
             elif low == high:
                 # CASO BASE: Sublista de 1 elemento já está ordenada
-                update_msg(f"Elemento único no índice {low}: já está ordenado")
+                update_msg(t("sort.quick.single_element", idx=low))
                 self.play(squares[low].animate.set_fill(TEAL, opacity=0.8), run_time=0.4)
                 self.wait(0.8)
         
@@ -198,7 +198,7 @@ class QuickSortScene(Scene):
         quick_sort(0, n - 1)
         
         # Finalização: converte todos para verde
-        update_msg("Quick Sort Concluído! Array totalmente ordenado.")
+        update_msg(t("sort.quick.completed"))
         self.play(
             *[squares[k].animate.set_fill(GREEN, opacity=0.8) for k in range(n)],
             run_time=1.5
@@ -216,19 +216,9 @@ class QuickSortScene(Scene):
         self.wait(0.5)
         
         # Explicação final do algoritmo
-        final_title = Text("Resumo: Quick Sort", font_size=36, color=GOLD).to_edge(UP)
+        final_title = Text(t("sort.quick.summary_title"), font_size=36, color=GOLD).to_edge(UP)
         
-        final_text = (
-            "• Estratégia: Dividir para Conquistar\n\n"
-            "• Escolhe um pivô e particiona a lista:\n"
-            "  - Menores que o pivô → Esquerda\n"
-            "  - Maiores que o pivô → Direita\n\n"
-            "• Aplica recursivamente às sublistas até ordenar\n\n"
-            "• Complexidade:\n"
-            "  - Melhor/Médio caso: O(n log n)\n"
-            "  - Pior caso: O(n²) — quando pivô sempre é extremo\n\n"
-            "• Um dos algoritmos mais rápidos na prática!"
-        )
+        final_text = t("sort.quick.summary_body")
         final_explanation = Paragraph(
             final_text,
             alignment="left",
