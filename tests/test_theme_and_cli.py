@@ -111,12 +111,12 @@ def test_resolve_scene_variants_and_errors() -> None:
 def test_cli_list_and_render_print_cmd(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["list"]) == 0
     full_out = capsys.readouterr().out
-    assert "Total: 32 scenes" in full_out
+    assert "Total: 40 scenes" in full_out
 
     assert cli.main(["list", "--module", "grafos"]) == 0
     graphs_out = capsys.readouterr().out
     assert "GrafoDijkstra" in graphs_out
-    assert "Total: 4 scenes" in graphs_out
+    assert "Total: 8 scenes" in graphs_out
 
     assert cli.main(["render", "BubbleSortScene", "--print-cmd"]) == 0
     cmd_default = capsys.readouterr().out

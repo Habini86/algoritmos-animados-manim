@@ -27,6 +27,7 @@ from dsa_manim.catalog import (
     REPO_ROOT,
     REPRESENTATIVE_RENDER_SCENES,
     SCRIPT_CATEGORIES,
+    TCC_PRERENDERED_SCENES,
 )
 
 __all__ = [
@@ -34,6 +35,7 @@ __all__ = [
     "REPO_ROOT",
     "REPRESENTATIVE_RENDER_SCENES",
     "SCRIPT_CATEGORIES",
+    "TCC_PRERENDERED_SCENES",
     "get_scene_class",
     "load_script_module",
     "run_scene_dry_run",

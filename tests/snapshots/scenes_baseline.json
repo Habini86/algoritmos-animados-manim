@@ -69,6 +69,16 @@
     "play_count": 68,
     "wait_count": 26
   },
+  "estruturas_de_dados/hash_table.py::HashTableChainingScene": {
+    "mobjects_at_end": 5,
+    "play_count": 24,
+    "wait_count": 1
+  },
+  "estruturas_de_dados/hash_table.py::HashTableLinearProbingScene": {
+    "mobjects_at_end": 5,
+    "play_count": 45,
+    "wait_count": 1
+  },
   "estruturas_de_dados/heap_operations.py::HeapDidaticaScene": {
     "mobjects_at_end": 41,
     "play_count": 89,
@@ -83,6 +93,11 @@
     "mobjects_at_end": 4,
     "play_count": 56,
     "wait_count": 19
+  },
+  "grafos/astar_search.py::GrafoAStar": {
+    "mobjects_at_end": 0,
+    "play_count": 44,
+    "wait_count": 14
   },
   "grafos/dijkstra_bellmanford.py::GrafoBellmanFord": {
     "mobjects_at_end": 0,
@@ -103,6 +118,21 @@
     "mobjects_at_end": 0,
     "play_count": 88,
     "wait_count": 2
+  },
+  "grafos/mst_kruskal_prim.py::GrafoKruskal": {
+    "mobjects_at_end": 0,
+    "play_count": 37,
+    "wait_count": 12
+  },
+  "grafos/mst_kruskal_prim.py::GrafoPrim": {
+    "mobjects_at_end": 0,
+    "play_count": 19,
+    "wait_count": 6
+  },
+  "grafos/ordenacao_topologica.py::GrafoOrdenacaoTopologica": {
+    "mobjects_at_end": 0,
+    "play_count": 54,
+    "wait_count": 1
   },
   "listas/lista_atualizacao.py::ListaAtualizacao": {
     "mobjects_at_end": 6,
@@ -158,5 +188,15 @@
     "mobjects_at_end": 2,
     "play_count": 30,
     "wait_count": 12
+  },
+  "programacao_dinamica/dp_algoritmos.py::Knapsack01Scene": {
+    "mobjects_at_end": 0,
+    "play_count": 41,
+    "wait_count": 2
+  },
+  "programacao_dinamica/dp_algoritmos.py::LCSDynamicProgrammingScene": {
+    "mobjects_at_end": 0,
+    "play_count": 36,
+    "wait_count": 1
   }
 }

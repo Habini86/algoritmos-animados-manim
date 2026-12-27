@@ -10,6 +10,7 @@ from scene_registry import (
     EXPECTED_SCENES,
     REPO_ROOT,
     SCRIPT_CATEGORIES,
+    TCC_PRERENDERED_SCENES,
     load_script_module,
     scene_key,
 )
@@ -17,8 +18,9 @@ from scene_registry import (
 
 def test_expected_scene_counts() -> None:
     expected_scripts = {(category, filename) for category, filename, _ in EXPECTED_SCENES}
-    assert len(expected_scripts) == 27
-    assert len(EXPECTED_SCENES) == 32
+    assert len(expected_scripts) == 32
+    assert len(EXPECTED_SCENES) == 40
+    assert len(TCC_PRERENDERED_SCENES) == 32
 
 
 def test_no_unregistered_scripts_or_scenes() -> None:
@@ -52,7 +54,7 @@ def test_no_unregistered_scripts_or_scenes() -> None:
     EXPECTED_SCENES,
     ids=[scene_key(c, f, s) for c, f, s in EXPECTED_SCENES],
 )
-def test_scene_class_and_prerendered_video_exist(
+def test_scene_class_exists(
     category: str,
     filename: str,
     scene_name: str,
@@ -65,6 +67,17 @@ def test_scene_class_and_prerendered_video_exist(
     assert issubclass(scene_cls, Scene)
     assert callable(getattr(scene_cls, "construct", None))
 
+
+@pytest.mark.parametrize(
+    ("category", "filename", "scene_name"),
+    TCC_PRERENDERED_SCENES,
+    ids=[scene_key(c, f, s) for c, f, s in TCC_PRERENDERED_SCENES],
+)
+def test_tcc_prerendered_video_exists(
+    category: str,
+    filename: str,
+    scene_name: str,
+) -> None:
     video_path = REPO_ROOT / "Videos" / category / f"{scene_name}.mp4"
     assert video_path.is_file(), f"Missing pre-rendered video: {video_path}"
     assert video_path.stat().st_size > 0, f"Empty pre-rendered video: {video_path}"

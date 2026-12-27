@@ -18,7 +18,7 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m compileall -q dsa_manim algoritmo_de_ordenacao arvores_binarias estruturas_de_dados grafos listas pesquisa tests
+        run: python -m compileall -q dsa_manim algoritmo_de_ordenacao arvores_binarias estruturas_de_dados grafos listas pesquisa programacao_dinamica tests
 
       - name: Install Ruff
         run: pip install ruff
@@ -52,5 +52,5 @@ jobs:
       - name: Install package and pytest
         run: pip install -e . pytest
 
-      - name: Run pytest suite covering inventory, algorithms, 32 dry-run oracle tests, 6 PNG smoke renders, and CLI checks
+      - name: Run pytest suite covering inventory, algorithms, 40 dry-run oracle tests, 7 PNG smoke renders, i18n, and CLI checks
         run: pytest -v

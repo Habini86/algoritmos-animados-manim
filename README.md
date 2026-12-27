@@ -3,11 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![Manim Community](https://img.shields.io/badge/Manim-Community%20Edition-brightgreen.svg)](https://www.manim.community/)
-[![Scenes](https://img.shields.io/badge/scenes-32%20animations-purple.svg)](Videos)
+[![Scenes](https://img.shields.io/badge/scenes-40%20animations-purple.svg)](Videos)
 
 > **English** | [Português — Brasil](#português--brasil)
 
-An actively maintained open-source collection of **27 Python scripts** implementing **32 step-by-step Manim animations** alongside **32 pre-rendered 1080p MP4 videos**, covering core **Data Structures and Algorithms** topics taught in CS1 and CS2 courses.
+An actively maintained open-source collection of **32 Python scripts** implementing **40 step-by-step Manim animations** alongside **32 pre-rendered 1080p MP4 videos from the original academic release**, covering core and advanced **Data Structures and Algorithms** topics taught in CS1 and CS2 courses.
 
 Originally developed as applied academic research for an undergraduate thesis at the **Federal Institute of Tocantins, IFTO — Campus Araguaína, in 2026**, the repository is now evolving into a modular, cross-platform, bilingual educational toolkit.
 
@@ -15,17 +15,18 @@ Originally developed as applied academic research for an undergraduate thesis at
 
 Students often understand the high-level idea of an algorithm while struggling to follow its internal memory mutations, pointer redirections, tree rotations, or graph relaxation steps. Each scene makes those intermediate states visible in real time, pairing clean visual transitions with synchronized state panels such as distance and predecessor tables in Dijkstra and Bellman-Ford, balance-factor indicators in AVL trees, and dual tree plus array views for Binary Heaps.
 
-## Scene Catalog — 32 Animations across 6 Modules
+## Scene Catalog — 40 Animations across 7 Modules
 
 | Module | Scripts | Scenes | Topics Covered | Pre-rendered Videos |
 | :--- | :---: | :---: | :--- | :--- |
 | **`pesquisa/`** | 2 | 2 | Sequential Search, Binary Search | [Videos/pesquisa](Videos/pesquisa) |
 | **`listas/`** | 9 | 9 | Linear and Circular Lists covering insertion, removal, update, traversal, and rotation | [Videos/listas](Videos/listas) |
-| **`estruturas_de_dados/`** | 3 | 3 | Stack using `push`, `pop`, and `peek`; Queue using `enqueue`, `dequeue`, and `peek`; Heap and Heapsort | [Videos/estruturas_de_dados](Videos/estruturas_de_dados) |
+| **`estruturas_de_dados/`** | 4 | 5 | Stack using `push`, `pop`, and `peek`; Queue using `enqueue`, `dequeue`, and `peek`; Heap and Heapsort; Hash Tables using chaining and linear probing | [Videos/estruturas_de_dados](Videos/estruturas_de_dados) |
 | **`algoritmo_de_ordenacao/`** | 5 | 5 | Bubble Sort, Insertion Sort, Selection Sort, Merge Sort, Quick Sort | [Videos/algoritmo_de_ordenacao](Videos/algoritmo_de_ordenacao) |
 | **`arvores_binarias/`** | 6 | 9 | BST covering search, insert, and remove; AVL rotations LL, RR, LR, and RL; Binary Tree Traversals; Red-Black Tree | [Videos/arvores_binarias](Videos/arvores_binarias) |
-| **`grafos/`** | 2 | 4 | BFS, DFS, Dijkstra, Bellman-Ford | [Videos/grafos](Videos/grafos) |
-| **Total** | **27** | **32** | **Data Structures I & II curriculum** | **[Videos/](Videos)** |
+| **`grafos/`** | 5 | 8 | BFS, DFS, Dijkstra, Bellman-Ford, Kruskal MST, Prim MST, A\* Search, Topological Sort using Kahn algorithm | [Videos/grafos](Videos/grafos) |
+| **`programacao_dinamica/`** | 1 | 2 | 0/1 Knapsack, Longest Common Subsequence | Render via `dsa-manim` |
+| **Total** | **32** | **40** | **Data Structures I, II, and advanced DSA** | **[Videos/](Videos)** |
 
 ## Quick Start
 
@@ -71,7 +72,7 @@ Engineering progress and planned improvements are tracked publicly in [GitHub Is
 - Completed: cross-platform font theme replacing hardcoded Windows references for `Consolas` and `Arial`, clean removal of deprecated Manim calls and emoji fallback warnings, and the parameterized `dsa-manim` CLI runner.
 - Completed: modular `dsa_manim` package extracting `BaseAlgorithmScene`, shared binary tree layouts, array and list builders, caption helpers, and state panel components across tree, list, sorting, search, and graph scripts.
 - Completed: bilingual `pt-BR` and `en-US` localization layer using `dsa_manim.i18n` and JSON catalogs, plus the CLI `--lang` flag covering sorting, graph, search, and shared state panel captions.
-- Expand curriculum coverage with Kruskal and Prim MST, A\* Search, Hash Tables, and Dynamic Programming scenes.
+- Completed: curriculum expansion adding 8 bilingual animations covering Kruskal and Prim MST, A\* Search, Topological Sort using Kahn algorithm, Hash Tables using chaining and linear probing, 0/1 Knapsack, and LCS.
 
 ## Contributing
 
@@ -93,19 +94,20 @@ Released under the [MIT License](LICENSE).
 
 ## Português — Brasil
 
-Uma coleção open-source em evolução ativa com **27 scripts Python** que implementam **32 animações passo a passo em Manim**, além de **32 vídeos MP4 em 1080p pré-renderizados**, cobrindo os principais conteúdos de **Estrutura de Dados I e II**.
+Uma coleção open-source em evolução ativa com **32 scripts Python** que implementam **40 animações passo a passo em Manim**, além de **32 vídeos MP4 em 1080p pré-renderizados** da edição acadêmica original, cobrindo os principais conteúdos de **Estrutura de Dados I, II e tópicos avançados**.
 
 Originalmente desenvolvido como Trabalho de Conclusão de Curso no **Instituto Federal do Tocantins, IFTO — Campus Araguaína, em 2026**, o repositório segue evoluindo com foco em modularização, portabilidade multiplataforma, suporte bilíngue e novos algoritmos.
 
 ### O que você encontra neste projeto
 
-- Animações didáticas organizadas em 6 pastas temáticas:
+- Animações didáticas organizadas em 7 pastas temáticas:
   - [Algoritmos de Pesquisa](Videos/pesquisa) na pasta `pesquisa/`, com 2 cenas
   - [Listas Simples e Circulares](Videos/listas) na pasta `listas/`, com 9 cenas
-  - [Estruturas de Dados Auxiliares](Videos/estruturas_de_dados) na pasta `estruturas_de_dados/`, com 3 cenas: Pilha, Fila e Heap com Heapsort
+  - [Estruturas de Dados Auxiliares](Videos/estruturas_de_dados) na pasta `estruturas_de_dados/`, com 5 cenas: Pilha, Fila, Heap com Heapsort e Tabelas Hash com encadeamento e sondagem linear
   - [Algoritmos de Ordenação](Videos/algoritmo_de_ordenacao) na pasta `algoritmo_de_ordenacao/`, com 5 cenas
   - [Árvores Binárias e Balanceadas](Videos/arvores_binarias) na pasta `arvores_binarias/`, com 9 cenas: BST, rotações AVL, percursos e Rubro-Negra
-  - [Grafos](Videos/grafos) na pasta `grafos/`, com 4 cenas: BFS, DFS, Dijkstra e Bellman-Ford
+  - [Grafos](Videos/grafos) na pasta `grafos/`, com 8 cenas: BFS, DFS, Dijkstra, Bellman-Ford, Kruskal, Prim, Busca A\* e Ordenação Topológica com Kahn
+  - Programação Dinâmica na pasta `programacao_dinamica/`, com 2 cenas: Mochila 0/1 e LCS
 - Painéis sincronizados de estado interno, incluindo tabelas de distância e predecessor em Dijkstra e Bellman-Ford, fator de balanceamento na AVL e visão dupla de árvore com array no Heap.
 
 ### Ordem recomendada de estudo

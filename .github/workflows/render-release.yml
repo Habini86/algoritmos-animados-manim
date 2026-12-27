@@ -25,6 +25,7 @@ on:
           - algoritmo_de_ordenacao
           - arvores_binarias
           - grafos
+          - programacao_dinamica
 
 jobs:
   render:
@@ -50,8 +51,8 @@ jobs:
             ffmpeg \
             fonts-dejavu-core
 
-      - name: Install Manim
-        run: pip install -r requirements.txt
+      - name: Install package
+        run: pip install -e .
 
       - name: Render selected scenes
         env:

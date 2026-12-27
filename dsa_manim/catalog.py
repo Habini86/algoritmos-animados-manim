@@ -1,4 +1,4 @@
-"""Single source of truth for all 32 concrete Manim animation scenes."""
+"""Single source of truth for all 40 concrete Manim animation scenes."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# Each entry stores category_dir, script_filename, and scene_class_name
-EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
+# Exact 32 scenes originally published with pre-rendered TCC MP4 videos
+TCC_PRERENDERED_SCENES: tuple[tuple[str, str, str], ...] = (
     # algoritmo_de_ordenacao: 5 scripts and 5 scenes
     ("algoritmo_de_ordenacao", "bubble_sort.py", "BubbleSortScene"),
     ("algoritmo_de_ordenacao", "insertion_sort.py", "InsertionSortScene"),
@@ -49,6 +49,21 @@ EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = (
     ("pesquisa", "pesquisa_sequencial.py", "PesquisaSequencial"),
 )
 
+# Each entry stores category_dir, script_filename, and scene_class_name
+EXPECTED_SCENES: tuple[tuple[str, str, str], ...] = TCC_PRERENDERED_SCENES + (
+    # estruturas_de_dados expansion: 1 script and 2 scenes
+    ("estruturas_de_dados", "hash_table.py", "HashTableChainingScene"),
+    ("estruturas_de_dados", "hash_table.py", "HashTableLinearProbingScene"),
+    # grafos expansion: 3 scripts and 4 scenes
+    ("grafos", "astar_search.py", "GrafoAStar"),
+    ("grafos", "mst_kruskal_prim.py", "GrafoKruskal"),
+    ("grafos", "mst_kruskal_prim.py", "GrafoPrim"),
+    ("grafos", "ordenacao_topologica.py", "GrafoOrdenacaoTopologica"),
+    # programacao_dinamica: 1 script and 2 scenes
+    ("programacao_dinamica", "dp_algoritmos.py", "Knapsack01Scene"),
+    ("programacao_dinamica", "dp_algoritmos.py", "LCSDynamicProgrammingScene"),
+)
+
 # One fast representative scene per module for Cairo and Pango PNG frame smoke tests
 REPRESENTATIVE_RENDER_SCENES: tuple[tuple[str, str, str], ...] = (
     ("pesquisa", "pesquisa_sequencial.py", "PesquisaSequencial"),
@@ -57,6 +72,7 @@ REPRESENTATIVE_RENDER_SCENES: tuple[tuple[str, str, str], ...] = (
     ("algoritmo_de_ordenacao", "bubble_sort.py", "BubbleSortScene"),
     ("arvores_binarias", "bst_busca.py", "BSTBusca"),
     ("grafos", "dijkstra_bellmanford.py", "GrafoDijkstra"),
+    ("programacao_dinamica", "dp_algoritmos.py", "Knapsack01Scene"),
 )
 
 SCRIPT_CATEGORIES: tuple[str, ...] = tuple(sorted({category for category, _, _ in EXPECTED_SCENES}))
@@ -89,9 +105,9 @@ SCENE_ENTRIES: tuple[SceneEntry, ...] = tuple(
 
 
 def list_scenes(module: str | None = None) -> tuple[SceneEntry, ...]:
-    """Return registered scene entries, optionally filtered by module folder name."""
+    """Return registered scene entries grouped by module folder name."""
     if not module:
-        return SCENE_ENTRIES
+        return tuple(sorted(SCENE_ENTRIES, key=lambda entry: entry.category))
     normalized = module.strip().lower()
     matches = tuple(entry for entry in SCENE_ENTRIES if entry.category.lower() == normalized)
     if not matches:
